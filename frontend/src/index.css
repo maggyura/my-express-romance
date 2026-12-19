@@ -1,9 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
 .LoginForm {
     text-align: center;
     margin: 0 auto;
 }
 
 .RegisterForm {
+    font-family: "Press Start 2P", system-ui;
+    max-width: 600px;
     text-align: center;
-    margin: 0 auto;
+    box-shadow: 10px 10px;
+}
+
+.RegistrationBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.RegistrationTextField {
+    display: flex;
+    flex-direction: column;
 }
