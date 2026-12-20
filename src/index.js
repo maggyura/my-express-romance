@@ -14,6 +14,7 @@ dotenv.config({
 }); // reads '.env' and puts values into process.env
 
 const connectDB = require('./db'); //exporting file db.js
+const cookieParser = require('cookie-parser'); //to read Cookies
 
 const authRoutes = require('./routes/auth');
 
@@ -32,6 +33,7 @@ app.get('/api/health', function(req, res){
 });
 //3. to be able to read JSON
 app.use(express.json());
+app.use(cookieParser());
 
 // auth routes
 app.use('/api/auth', authRoutes);

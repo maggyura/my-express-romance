@@ -4,7 +4,9 @@ const User = require('../models/User');
 const passwordTools = require('../security/password');
 
 const router = express.Router();
+const dotenv = require('dotenv');
 
+const jwt = require('jsonwebtoken'); // to check legitimacy of user tokens with JWT_SECRET in .env
 // register
 router.post('/register',async (request, response)=>{
     const username = request.body.username;
@@ -36,6 +38,49 @@ router.post('/register',async (request, response)=>{
         id: user._id,
         username: user.username
     });
+
+})
+
+//login
+router.post('/login',async (request, response)=>{
+    const username = request.body.username;
+    const password = request.body.password;
+
+    if (!username || !password){
+        return response.status(400).json({
+            error: "Fill in both username and password"
+        });
+    }
+    const user = await User.findOne({
+       username: username
+    });
+    //user not found
+    if (!user){
+        return response.send(401).json({
+            error: "The username and password don't match"
+        });
+    }
+    const correct = await passwordTools.verifyPassword(password, user.passwordHash);
+    if(!correct){
+        return response.status(401).json({
+            error: "The username and password don't match"
+        });
+    }
+
+    const token = jwt.sign(
+        {userId: user._id},
+        process.env.JWT_SECRET,
+        {expiresIn: '7d'});
+    // signature .cookie('name', token, {security settings})
+    response.cookie('token',token,{httpOnly: true, sameSite:'lax'});
+
+    
+    response.status(200).json({
+        id: user._id,
+        username: user.username
+    });
+
+
 
 })
 

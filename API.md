@@ -12,10 +12,18 @@ Response(201): {"id": "2361783912abbbdd", "username": "May"} // what I send to t
   - 409 {"error": "Username already taken"}
 
 ## Log In
-Address: 
-Send: {}
-Response: {}
+Address: POST /api/auth/login
 
+Send: {"username":"May", "password":"123I love Rock"}
+
+Response(200): {"id":"2361783912abbbdd","username":"May"}
+
+Cookie: sets an httpOnly cookie "token" (login pass, is valid for 7days)
+Frontend: use credentials: include in fetch, so the cookie is sent back to me
+
+### Errors:
+  - 400 {error: "Fill in both username and password"}
+  - 401 {error: "The username and password don't match"}
  
 ## Get all diary notes
 Address: 
