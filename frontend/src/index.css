@@ -139,3 +139,11 @@
     grid-template-areas: "Header Header Header" "Diary Main Tests" "PersonalData Main Tests" "Footer Footer Footer";
 
 }
+
+.NotFoundError {
+
+    font-family: "Press Start 2P", system-ui;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 10px 10px;
+}
