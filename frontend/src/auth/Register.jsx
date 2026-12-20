@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 export function Register() {
-    const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [password_rep, setPasswordRep] = useState("");
     const [error, setError] = useState("");
@@ -12,20 +12,19 @@ export function Register() {
         <form className={'RegisterForm'} onSubmit={e => {
       e.preventDefault();
       if (password != password_rep) {
-          setError('passports must coincide! Try again');
+          setError('passwords must coincide! Try again');
           setPassword("");
           setPasswordRep("");
           return;
       }
-      console.log(email, password);
+      console.log(username, password);
 
     }}>
             <h1>Register!</h1>
-            <p>You can register here. Just type down your email and password.
-                We will send you a message to designated mail. check it.</p>
+            <p>You can register here. Just type down your unique username, and then password for your account</p>
         <div className={"RegistrationTextField"}>
-            <label htmlFor="email">Email:</label>
-            <input type='email' id="email" name="email" onChange={e => setEmail(e.target.value)} required/>
+            <label htmlFor="username">Username:</label>
+            <input type='text' id="username" name="username" onChange={e => setUsername(e.target.value)} required/>
         </div>
 
         <div className={"RegistrationTextField"}>
@@ -35,7 +34,7 @@ export function Register() {
                    onChange={e => setPassword(e.target.value)}  minLength={8} required/>
         </div>
         <div className={"RegistrationTextField"}>
-            <label htmlFor="password">Please repeat password:</label>
+            <label htmlFor="password_rep">Please repeat password:</label>
             <input type='password' id="password_rep" name="password_rep"
                    onChange={e => setPasswordRep(e.target.value)}
                    minLength={8}
@@ -43,7 +42,7 @@ export function Register() {
                    required/>
         </div>
              {error && <p>{error}</p>}
-            <input type="submit" value="Sign in" />
+            <input type="submit" value="Sign up" />
         </form>
 </div>
     )

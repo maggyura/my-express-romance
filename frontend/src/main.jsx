@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { Routes, Route, BrowserRouter } from 'react-router-dom'
 
-import { LoginForm } from './Login.jsx'
-import { Register } from './Register.jsx'
+import { LoginForm } from './auth/Login.jsx'
+import { Register } from './auth/Register.jsx'
 import { Diary } from './Diary.jsx'
 import { Profile } from './Profile.jsx'
 import { Home } from './Home.jsx'
@@ -14,8 +14,8 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
   <StrictMode>
         <Routes>
-            <Route path={"/auth"} element={<LoginForm />} />
-            <Route path={"/register"} element={<Register />} />
+            <Route path={"/auth/login"} element={<LoginForm />} />
+            <Route path={"/auth/register"} element={<Register />} />
 
             <Route path={"/diary"} element={<Diary />} />
             <Route path={"/profile"} element={<Profile />} />
