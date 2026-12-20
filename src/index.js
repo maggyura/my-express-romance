@@ -17,7 +17,7 @@ const connectDB = require('./db'); //exporting file db.js
 const cookieParser = require('cookie-parser'); //to read Cookies
 
 const authRoutes = require('./routes/auth');
-
+const diaryRoutes = require('./routes/diary');
 // ------------------
 const port = process.env.PORT || 2000; //Render chooses the port itself
 
