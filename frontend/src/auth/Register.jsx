@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from "react-router-dom";
 
 export function Register() {
     const [username, setUsername] = useState("");
@@ -6,10 +7,12 @@ export function Register() {
     const [password_rep, setPasswordRep] = useState("");
     const [error, setError] = useState("");
 
+    const navigate = useNavigate();
+
 
     return (
         <div className={"RegistrationBox"}>
-        <form className={'RegisterForm'} onSubmit={e => {
+        <form className={'RegisterForm'} onSubmit ={async e => {
       e.preventDefault();
       if (password != password_rep) {
           setError('passwords must coincide! Try again');
@@ -18,6 +21,15 @@ export function Register() {
           return;
       }
       console.log(username, password);
+      const response = await fetch('/api/auth/register', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username, password})});
+      if (response.ok) {
+        setError("");
+        navigate("/auth/login")
+      }
+
+      else {
+          setError("Registration Failed");
+      }
 
     }}>
             <h1>Register!</h1>
