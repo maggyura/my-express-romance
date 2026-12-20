@@ -9,6 +9,7 @@ import { Diary } from './Diary.jsx'
 import { Profile } from './Profile.jsx'
 import { Home } from './Home.jsx'
 import { NotFound } from './NotFound.jsx'
+import { Auth } from './auth/Auth.jsx'
 
 createRoot(document.getElementById('root')).render(
     <BrowserRouter>
@@ -21,6 +22,7 @@ createRoot(document.getElementById('root')).render(
             <Route path={"/profile"} element={<Profile />} />
             <Route path={"/"} element={<Home />} />
             <Route path={"*"} element={<NotFound />} />
+            <Route path={"/auth"} element={<Auth />}/>
         </Routes>
   </StrictMode>
     </BrowserRouter>
