@@ -14,6 +14,9 @@ dotenv.config({
 }); // reads '.env' and puts values into process.env
 
 const connectDB = require('./db'); //exporting file db.js
+const cookieParser = require('cookie-parser'); //to read Cookies
+
+const authRoutes = require('./routes/auth');
 
 // ------------------
 const port = process.env.PORT || 2000; //Render chooses the port itself
@@ -21,17 +24,29 @@ const port = process.env.PORT || 2000; //Render chooses the port itself
 const clientPath = path.resolve(__dirname,"..","frontend","dist");
 
 
-//logging middleware
+//1. logging middleware
 app.use(logger("short"));
-// statics from public folder. It will be replaced by React folders
 
-//health check address
+//2. health check address
 app.get('/api/health', function(req, res){
    res.json({status: 'ok'});
 });
+//3. to be able to read JSON
+app.use(express.json());
+app.use(cookieParser());
 
+// auth routes
+app.use('/api/auth', authRoutes);
+
+//React files
 app.use(express.static(clientPath));
 
+//React pages
+app.get('/{*any}',(req,res)=>{
+    res.sendFile(path.join(clientPath,'index.html'))
+})
+
+//Nonexistant route
 app.use(function(req,res){
     res.statusCode = 404;
     res.end("Can't find that");
