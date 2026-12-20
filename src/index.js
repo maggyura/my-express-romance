@@ -5,7 +5,7 @@ const http = require('http');
 const app = express();
 const logger = require('morgan') //logger middleware
 // ---
-const port = 2000;
+const port = process.env.PORT || 2000; //Render chooses the port itself
 
 const clientPath = path.resolve(__dirname,"..","frontend","dist");
 
