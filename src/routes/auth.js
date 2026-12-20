@@ -74,7 +74,7 @@ router.post('/login',async (request, response)=>{
     // signature .cookie('name', token, {security settings})
     response.cookie('token',token,{httpOnly: true, sameSite:'lax'});
 
-    
+
     response.status(200).json({
         id: user._id,
         username: user.username

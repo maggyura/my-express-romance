@@ -41,6 +41,11 @@ app.use('/api/auth', authRoutes);
 //React files
 app.use(express.static(clientPath));
 
+//React pages
+app.get('/{*any}',(req,res)=>{
+    res.sendFile(path.join(clientPath,'index.html'))
+})
+
 //Nonexistant route
 app.use(function(req,res){
     res.statusCode = 404;
