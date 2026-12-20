@@ -4,6 +4,10 @@ const path = require('path');// module path so that we don't use Absolute Path f
 const http = require('http');
 const app = express();
 const logger = require('morgan') //logger middleware
+
+const dotenv = require('dotenv') //to hide tokens
+dotenv.config(); // reads '.env' and puts values into process.env
+
 // ---
 const port = process.env.PORT || 2000; //Render chooses the port itself
 
@@ -13,6 +17,11 @@ const clientPath = path.resolve(__dirname,"..","frontend","dist");
 //logging middleware
 app.use(logger("short"));
 // statics from public folder. It will be replaced by React folders
+
+//health check address
+app.get('/api/health', function(req, res){
+   res.json({status: 'ok'});
+});
 
 app.use(express.static(clientPath));
 
