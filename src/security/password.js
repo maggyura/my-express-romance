@@ -1,5 +1,3 @@
-// TODO: Narmina will replace it  with real password hashing
-
 const crypto = require('crypto');
 const { promisify } = require('util');
 const scrypt = promisify(crypto.scrypt);

@@ -56,7 +56,7 @@ router.post('/login',async (request, response)=>{
     });
     //user not found
     if (!user){
-        return response.send(401).json({
+        return response.status(401).json({
             error: "The username and password don't match"
         });
     }
@@ -80,8 +80,12 @@ router.post('/login',async (request, response)=>{
         username: user.username
     });
 
+})
 
-
+//logout
+router.post('/logout',(request, response)=>{
+    response.clearCookie('token'); //If you logout, browser does not need to remember you anymore
+    response.json({message:"Logged out"});
 })
 
 module.exports = router;

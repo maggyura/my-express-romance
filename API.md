@@ -24,7 +24,14 @@ Frontend: use credentials: include in fetch, so the cookie is sent back to me
 ### Errors:
   - 400 {error: "Fill in both username and password"}
   - 401 {error: "The username and password don't match"}
- 
+
+## Log Out
+Address: POST /api/auth/logout
+
+Send: nothing
+
+Response(200): {"message":"Logged out"}
+
 ## Get all diary notes
 Address: 
 Send: {}
