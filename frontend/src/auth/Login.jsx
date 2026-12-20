@@ -1,28 +1,29 @@
 import { useState } from 'react';
 
 export function LoginForm() {
-    const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
     return (
-        <form className={'LoginForm'} onSubmit={e => {
+    <div className={"RegistrationBox"}>
+        <form className={'RegisterForm'} onSubmit={e => {
       e.preventDefault();
-      console.log(email, password);
+      console.log(username, password);
     }}>
             <h1>Log In!</h1>
-            <p>You can create your account via email now.
+            <p>You can create your account now.
                 Or you can enter to already existing account using your password.</p>
-        <div>
-            <label htmlFor="email">Email:</label>
-            <input type='email' id="email" name="email" onChange={e => setEmail(e.target.value)} required/>
+        <div className={"RegistrationTextField"}>
+            <label htmlFor="username">Username:</label>
+            <input type='text' id="username" name="username" onChange={e => setUsername(e.target.value)} required/>
         </div>
 
-        <div>
+        <div className={"RegistrationTextField"}>
             <label htmlFor="password">Password:</label>
             <input type='password' id="password" name="password" onChange={e => setPassword(e.target.value)} required/>
         </div>
             <input type="submit" value="Sign in" />
         </form>
-
+    </div>
     )
 }
