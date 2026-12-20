@@ -19,5 +19,6 @@ RUN npm ci --only=production
 
 
 COPY ./src ./
+COPY --from=frontend /app/frontend/dist ./frontend/dist
 
 CMD ["node", "index.js"]
