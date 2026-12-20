@@ -28,7 +28,8 @@ export function Register() {
       }
 
       else {
-          setError("Registration Failed");
+          const data = await response.json();
+          setError(data.error);
       }
 
     }}>
