@@ -11,6 +11,7 @@ import { Home } from './Home.jsx'
 import { NotFound } from './NotFound.jsx'
 import { Auth } from './auth/Auth.jsx'
 import { Logout } from './auth/Logout.jsx'
+import { TestPage } from "./TestPage.jsx";
 
 createRoot(document.getElementById('root')).render(
     <BrowserRouter>
@@ -25,6 +26,7 @@ createRoot(document.getElementById('root')).render(
             <Route path={"*"} element={<NotFound />} />
             <Route path={"/auth"} element={<Auth />}/>
             <Route path={"/auth/logout"} element={<Logout />}/>
+            <Route path={"/test"} element={<TestPage />} />
         </Routes>
   </StrictMode>
     </BrowserRouter>
