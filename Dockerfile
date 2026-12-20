@@ -18,7 +18,7 @@ COPY package*.json ./
 RUN npm ci --only=production
 
 
-COPY ./src ./
+COPY src ./
 COPY --from=frontend /app/frontend/dist ./frontend/dist
 
-CMD ["node", "index.js"]
+CMD ["node", "src/index.js"]
