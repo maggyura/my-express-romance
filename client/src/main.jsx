@@ -9,9 +9,11 @@ import { Register } from './Register.jsx'
 createRoot(document.getElementById('root')).render(
     <BrowserRouter>
   <StrictMode>
-    {/* here insert pages */}
-      { <LoginForm /> }
-      {/*<Register /> */}
+        <Routes>
+            <Route path={"/auth"} element={<LoginForm />} />
+            <Route path={"/register"} element={<Register />} />
+        </Routes>
   </StrictMode>
-        </BrowserRouter>
+    </BrowserRouter>
 )
+
