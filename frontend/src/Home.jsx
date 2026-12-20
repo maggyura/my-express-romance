@@ -1,3 +1,9 @@
+import {Header } from './components/Header.jsx'
+
 export function Home() {
-    return 0;
+    return (
+
+
+        <Header />
+    )
 }
