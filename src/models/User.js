@@ -11,6 +11,10 @@ const userSchema = new mongo.Schema({
         type: String,
         required: true
     },
+    avatar: { //TODO: types of parts of avatar (hair, eyes, etc..)
+      type: Object,
+      default: null //null - not created yet, for new accounts
+    },
     badges: [String],
     createdAt: {type: Date, default: Date.now}
 })
