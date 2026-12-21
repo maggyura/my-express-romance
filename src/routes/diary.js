@@ -46,4 +46,44 @@ router.post('/', requireAuth, async (request, response)=>{
     }
 });
 
+//editing an existing note
+router.put('/:id', requireAuth, async (request, response)=>{
+    const mood = request.body.mood;
+    const text = request.body.text;
+
+    try{
+        //getting note id
+        const entry = await DiaryEntry.findOne({
+            _id: request.params.id,
+            userId: request.userId
+        });
+
+        if(!entry){
+            return response.status(404).json({
+                error: "Note not found" //either note was deleted or you're trying to read someone's notes
+            });
+        }
+        //change only what was sent
+        if(mood){
+            entry.mood = mood;
+        }
+        if(text){
+            entry.text = crypto.encrypt(text); //save encrypted
+        }
+
+        //save to the database
+        await entry.save();
+
+        //sending back normal text
+        entry.text = crypto.decrypt(entry.text);
+        response.json(entry);
+    } catch(error){
+        return response.status(400).json({
+            error: "Wrong mood or id"
+        });
+    }
+
+
+});
+
 module.exports = router;

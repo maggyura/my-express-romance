@@ -18,6 +18,8 @@ const cookieParser = require('cookie-parser'); //to read Cookies
 
 const authRoutes = require('./routes/auth');
 const diaryRoutes = require('./routes/diary');
+const profileRoutes = require('./routes/profile');
+
 // ------------------
 const port = process.env.PORT || 2000; //Render chooses the port itself
 
@@ -35,8 +37,10 @@ app.get('/api/health', function(req, res){
 app.use(express.json());
 app.use(cookieParser());
 
-// auth routes
+// routes: auth, diary, profile
 app.use('/api/auth', authRoutes);
+app.use('/api/diary', diaryRoutes);
+app.use('/api/profile',profileRoutes);
 
 //React files
 app.use(express.static(clientPath));
