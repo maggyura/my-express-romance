@@ -1,6 +1,4 @@
-
-
-export const MBTItest = {
+export const mbtitest = {
     id: 'mbti',
     title: "Your MBTI personality test",
     questions: [
@@ -94,4 +92,29 @@ export const MBTItest = {
 
 
 
+}
+
+export const enneagramTest = {
+    id: 'enneagram',
+    title: "Your Enneagram test",
+    questions: [
+        {text: "What bothers you more?", options: ["Mistakes and sloppy work", "Being unappreciated by people you help"], letters: ["1", "2"]},
+        {text: "What motivates you most?", options: ["Success and recognition", "Expressing who you really are"], letters: ["3", "4"]},
+        {text: "In a stressful situation, you...", options: ["Step back and analyze it", "Think about what could go wrong and prepare"], letters: ["5", "6"]},
+        {text: "Your ideal day is...", options: ["Full of fun and new experiences", "One where you are in control"], letters: ["7", "8"]},
+        {text: "In a conflict, you usually...", options: ["Try to calm everyone down", "Point out what is right and wrong"], letters: ["9", "1"]},
+        {text: "Friends value you most for...", options: ["Your warmth and care", "Your drive and achievements"], letters: ["2", "3"]},
+        {text: "You feel most like yourself when...", options: ["You feel deep emotions", "You understand something complex"], letters: ["4", "5"]},
+        {text: "What do you look for in a group?", options: ["Safety and people you can trust", "Excitement and freedom"], letters: ["6", "7"]},
+        {text: "When someone pushes you, you...", options: ["Push back harder", "Go along to avoid trouble"], letters: ["8", "9"]},
+        {text: "You are proud of being...", options: ["Responsible and principled", "Always ready to help"], letters: ["1", "2"]},
+        {text: "Your biggest fear is...", options: ["Being ordinary", "Being useless or incompetent"], letters: ["4", "5"]},
+        {text: "At work, you focus on...", options: ["Looking good and reaching goals", "Following clear rules and avoiding risk"], letters: ["3", "6"]},
+        {text: "When plans get boring, you...", options: ["Look for something more exciting", "Take charge and change them"], letters: ["7", "8"]},
+        {text: "Others sometimes say you are...", options: ["Too easygoing", "Too needy for approval"], letters: ["9", "2"]},
+        {text: "You recharge best by...", options: ["Doing things perfectly at your own pace", "Reaching a new personal goal"], letters: ["1", "3"]},
+        {text: "You prefer to...", options: ["Have a unique style", "Be loyal to your team"], letters: ["4", "6"]},
+        {text: "When you learn something new, you...", options: ["Read everything about it first", "Jump in and enjoy it"], letters: ["5", "7"]},
+        {text: "In a group decision, you...", options: ["Lead and decide quickly", "Accept what most people want"], letters: ["8", "9"]}
+    ]
 }

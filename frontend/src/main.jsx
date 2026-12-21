@@ -11,7 +11,10 @@ import { Home } from './Home.jsx'
 import { NotFound } from './NotFound.jsx'
 import { Auth } from './auth/Auth.jsx'
 import { Logout } from './auth/Logout.jsx'
-import { TestPage } from "./TestPage.jsx";
+
+
+import { MBTItest } from "./MBTItest.jsx";
+import { EnneagramTest } from "./EnneagramTest.jsx";
 
 createRoot(document.getElementById('root')).render(
     <BrowserRouter>
@@ -26,7 +29,8 @@ createRoot(document.getElementById('root')).render(
             <Route path={"*"} element={<NotFound />} />
             <Route path={"/auth"} element={<Auth />}/>
             <Route path={"/auth/logout"} element={<Logout />}/>
-            <Route path={"/test"} element={<TestPage />} />
+            <Route path={"/MBTItest"} element={<MBTItest />} />
+            <Route path={"/enneagrammTest"} element={<EnneagramTest />}/>
         </Routes>
   </StrictMode>
     </BrowserRouter>
