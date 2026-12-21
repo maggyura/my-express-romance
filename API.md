@@ -18,8 +18,8 @@ Send: {"username":"May", "password":"123I love Rock"}
 
 Response(200): {"id":"2361783912abbbdd","username":"May"}
 
-Cookie: sets an httpOnly cookie "token" (login pass, is valid for 7days)
-Frontend: use credentials: include in fetch, so the cookie is sent back to me
+>Cookie: sets an httpOnly cookie "token" (login pass, is valid for 7days)
+>Frontend: use credentials: include in fetch, so the cookie is sent back to me
 
 ### Errors:
   - 400 {error: "Fill in both username and password"}
@@ -33,15 +33,32 @@ Send: nothing
 Response(200): {"message":"Logged out"}
 
 ## Get all diary notes
-Address: 
-Send: {}
-Response: {}
+Address: GET /api/diary
 
+Send: nothing
+
+Response(200): [{"_id":"6321789323..", "date": "2026-12-20",
+            "mood": "joy", "text": "I love Michael Jackson" },
+            . . . ]
+
+### Errors:
+  - 401 {error: "Not logged in"}
+Newest notes first. Empty list [] if there are no notes yet.
 
 ## Save a note in diary
-Address:
-Send: {}
-Response: {}
+Address: POST /api/diary
+
+Send: {"mood":"joy","text":"I love Michael Jackson"}
+
+>Moods: 
+    enum: ['joy','sadness','indifference','anxiety','anger','calm']
+
+Response(201): {"userId":"6321789323..", "date":"2026-12-20",
+                "mood":"joy","text":"I love Michael Jackson"}
+
+### Errors:
+  - 400:{ error: "Fill in mood and text" }
+  - 400: {error: "Wrong mood"}
 
 
 ## Get present(имеющиеся) tests
