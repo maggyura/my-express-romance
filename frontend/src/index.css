@@ -5,6 +5,9 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
+
+    margin: 0;
+    min-height: 100vh;
 }
 
 .LoginForm {
@@ -208,6 +211,28 @@ body {
     font-size: 18px;
 }
 
-.header, .DiaryWindow, .PersonalData, .Tests, .Footer {
+.header, .DiaryWindow, .PersonalData, .Tests, .Footer,
+.AvatarBox, .AvatarSettings, .ProfileFooter {
     background-color: rgba(255, 255, 255, 0.6)
+}
+
+.ProfilePage {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "Header" "ProfileMain" "ProfileFooter";
+    min-height: 100vh;
+}
+
+.ProfileMain {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-area: ProfileMain;
+    gap: 15px;
+    padding: 10px;
+}
+
+.ProfileFooter {
+    display: flex;
+    justify-content: space-between;
+    grid-area: ProfileFooter;
 }
