@@ -57,14 +57,17 @@ export function Diary() {
         </aside>
 
         <main className="DiaryNote">
-            <form onSubmit={handleSubmit}>
-                <select value={mood} onChange={(e) => setMood(e.target.value)}>
+            <form className={"form"} onSubmit={handleSubmit}>
+                                <textarea className={"notebook"} value={text} onChange={(e) => setText(e.target.value)} placeholder="Dear Diary ..." />
+                <div className={"diaryForm"}>
+                    <select value={mood} onChange={(e) => setMood(e.target.value)}>
                     {Object.keys(moods).map((name) => (
                         <option key={name} value={name}>{name}</option>
                     ))}
                 </select>
-                <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Dear Diary ..." />
+
                 <button type="submit">Add</button>
+                    </div>
             </form>
         </main>
 
