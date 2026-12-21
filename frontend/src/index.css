@@ -1,5 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+body {
+        background-image: url("/images/background.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
 .LoginForm {
     text-align: center;
     margin: 0 auto;
@@ -101,6 +108,7 @@
 }
 
 .Main {
+
     grid-area: Main;
 
     border: black;
@@ -198,4 +206,8 @@
     width: 35%;
     height: 56px;
     font-size: 18px;
+}
+
+.header, .DiaryWindow, .PersonalData, .Tests, .Footer {
+    background-color: rgba(255, 255, 255, 0.6)
 }
