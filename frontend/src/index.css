@@ -1,5 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+body {
+        background-image: url("/images/background.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin: 0;
+    min-height: 100vh;
+}
+
 .LoginForm {
     text-align: center;
     margin: 0 auto;
@@ -101,6 +111,7 @@
 }
 
 .Main {
+
     grid-area: Main;
 
     border: black;
@@ -111,6 +122,10 @@
 
 .Tests {
     grid-area: Tests;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 
     border: black;
     border-width: 3px;
@@ -146,4 +161,78 @@
     max-width: 600px;
     text-align: center;
     box-shadow: 10px 10px;
+}
+
+.DiaryPage {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "header header header"
+        "menu   note   avatar";
+    gap: 16px;
+    min-height: 100vh;
+    padding: 16px;
+}
+.DiaryHeader { grid-area: header; }
+.DiaryMenu   { grid-area: menu; border: 2px dashed #888; padding: 8px; }
+.DiaryNote   { grid-area: note; border: 2px solid #333; padding: 16px; }
+.DiaryAvatar { grid-area: avatar; border: 2px solid #333; align-self: start; height: 60%; }
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+}
+
+.diaryForm {
+    display: flex;
+    justify-content: space-between;
+}
+
+.notebook {
+    width: 100%;
+    height: 400px;
+    resize: none;
+    box-sizing: border-box;
+}
+
+.diaryForm select {
+    width: 40%;
+    height: 56px;
+    font-size: 18px;
+    padding: 0 12px;
+}
+
+.diaryForm button {
+    width: 35%;
+    height: 56px;
+    font-size: 18px;
+}
+
+.header, .DiaryWindow, .PersonalData, .Tests, .Footer,
+.AvatarBox, .AvatarSettings, .ProfileFooter {
+    background-color: rgba(255, 255, 255, 0.6)
+}
+
+.ProfilePage {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "Header" "ProfileMain" "ProfileFooter";
+    min-height: 100vh;
+}
+
+.ProfileMain {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-area: ProfileMain;
+    gap: 15px;
+    padding: 10px;
+}
+
+.ProfileFooter {
+    display: flex;
+    justify-content: space-between;
+    grid-area: ProfileFooter;
 }
