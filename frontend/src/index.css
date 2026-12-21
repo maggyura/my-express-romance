@@ -47,14 +47,103 @@
 }
 
 .header {
+    grid-area: Header;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 10px;
+
+    border: black;
+    border-width: 3px;
+    border-style: solid;
 
 }
 
 .input {
     font-family: inherit;
     width: 70%;
+    font-size: 20px;
+}
+
+.HeaderRightPart {
+    display: flex;
+    align-items: center;
+    gap : 10px;
+}
+
+.Avatar {
+    width : 40px;
+    height : 40px;
+    border-radius: 50%;
+    background-color: blueviolet;
+    border: black;
+    border-width: 3px;
+    border-style: solid;
+
+}
+
+.DiaryWindow {
+    grid-area: Diary;
+
+    border: black;
+    border-width: 3px;
+    border-style: solid;
+
+}
+
+.PersonalData {
+    grid-area: PersonalData;
+
+    border: black;
+    border-width: 3px;
+    border-style: solid;
+
+}
+
+.Main {
+    grid-area: Main;
+
+    border: black;
+    border-width: 3px;
+    border-style: solid;
+
+}
+
+.Tests {
+    grid-area: Tests;
+
+    border: black;
+    border-width: 3px;
+    border-style: solid;
+
+}
+
+.Footer {
+    grid-area: Footer;
+
+    border: black;
+    border-width: 3px;
+    border-style: solid;
+
+}
+
+.Homepage {
+    display: grid;
+    min-height: 100vh;
+    gap: 15px;
+
+
+
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto 1fr 1fr auto;
+    grid-template-areas: "Header Header Header" "Diary Main Tests" "PersonalData Main Tests" "Footer Footer Footer";
+
+}
+
+.NotFoundError {
+
+    font-family: "Press Start 2P", system-ui;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 10px 10px;
 }
