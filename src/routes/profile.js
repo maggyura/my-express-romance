@@ -16,8 +16,8 @@ router.get('/',requireAuth, async (request, response)=>{
     response.json({
         id: user._id,
         username: user.username,
-        badges: user.badges
-        //TODO:  add avatar
+        badges: user.badges,
+        avatar: user.avatar
     })
 })
 
@@ -32,7 +32,7 @@ router.put('/avatar',requireAuth, async (request, response)=>{
        });
    }
 
-   const user = await User.findbyId(request.userId);
+   const user = await User.findById(request.userId);
    user.avatar = avatar;
    await user.save();
 

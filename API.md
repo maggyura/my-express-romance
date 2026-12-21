@@ -75,6 +75,31 @@ Response(200): {"_id":"253617389123..", "userId":"6327323...",
   - 401 {"error": "Not logged in"}
   - 404 {"error": "Note not found"}
 
+
+## Get my profile (needs login)
+Address: GET /api/profile
+
+Send: nothing
+
+Response(200): {"username":"May","avatar": null, "badges":["MBTI":"ISFP","Enneagram":"4w3"]}
+>Avatar is an object. It is null if the user have not created yet. If it's not created yet => Show the avatar creation screen after the registration
+
+### Errors:
+  - 401 {"error": "Not logged in"}
+  - 404 {"error": "User not found"}
+
+## Save my avatar / Create (Either way it just replaces the value of null in the db)
+Address: PUT /api/profile/avatar
+
+Send: {"avatar": {"hairColor":"Black", "hairType":"curly"...}}
+>avatar parts are not ready yet
+
+Response(200):{"avatar": {"hairColor":"Black", "hairType":"curly"...}
+
+### Errors:
+  - 400 {"error": "No avatar"}
+  - 401 {"error": "Not logged in"}
+
 ## Get present(имеющиеся) tests
 Address:
 Send: {}
@@ -87,8 +112,4 @@ Send: {}
 Response: {}
 
 
-## Get my profile
-Address:
-Send: {}
-Response: {}
 
