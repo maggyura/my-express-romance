@@ -147,3 +147,19 @@
     text-align: center;
     box-shadow: 10px 10px;
 }
+
+.DiaryPage {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "header header header"
+        "menu   note   avatar";
+    gap: 16px;
+    min-height: 100vh;
+    padding: 16px;
+}
+.DiaryHeader { grid-area: header; }
+.DiaryMenu   { grid-area: menu; border: 2px dashed #888; padding: 8px; }
+.DiaryNote   { grid-area: note; border: 2px solid #333; padding: 16px; }
+.DiaryAvatar { grid-area: avatar; border: 2px solid #333; align-self: start; height: 60%; }

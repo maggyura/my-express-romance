@@ -2,6 +2,7 @@ import { useState} from "react";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { moods } from "./mocks/moods.js";
+import { Header } from "./components/Header.jsx";
 
 
 export function Diary() {
@@ -46,20 +47,28 @@ export function Diary() {
       }, []);
 
     return (
-        <div>
-            <h1>header</h1>
+    <div className="DiaryPage">
+        <div className="DiaryHeader"><Header /></div>
+
+        <aside className="DiaryMenu">
+            {entries.map((entry) => (
+                <div key={entry._id}>{entry.mood + " — " + entry.text}</div>
+            ))}
+        </aside>
+
+        <main className="DiaryNote">
             <form onSubmit={handleSubmit}>
-                <select value={mood} onChange={(e)=>setMood(e.target.value)}>
-                    { Object.keys(moods).map((name)=>
-                            <option key={name} value={name}>{name}</option>)}
+                <select value={mood} onChange={(e) => setMood(e.target.value)}>
+                    {Object.keys(moods).map((name) => (
+                        <option key={name} value={name}>{name}</option>
+                    ))}
                 </select>
-                <input value={text} onChange={(e)=>setText(e.target.value)} placeholder={"Dear Diary ..."} />
-                <button type={"submit"}>Add</button>
+                <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Dear Diary ..." />
+                <button type="submit">Add</button>
             </form>
-            {entries.map((entry)=><div key={entry._id}>{entry.mood + "—" + entry.text}</div>)}
-        </div>
+        </main>
 
-
-
-    );
+        <div className="DiaryAvatar">Avatar</div>
+    </div>
+);
 }
