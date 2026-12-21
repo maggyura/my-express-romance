@@ -213,7 +213,7 @@ body {
 
 .header, .DiaryWindow, .PersonalData, .Tests, .Footer,
 .AvatarBox, .AvatarSettings, .ProfileFooter {
-    background-color: rgba(255, 255, 255, 0.6)
+    background-color: rgba(255, 255, 255, 0.6);
 }
 
 .ProfilePage {
@@ -235,4 +235,43 @@ body {
     display: flex;
     justify-content: space-between;
     grid-area: ProfileFooter;
+}
+
+.Tests a {
+    background-color: rgba(88, 50, 160, 0.7);
+    border: solid #1a1033 3px;
+    display: block;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s
+}
+
+
+.Tests a:hover {
+    background-color: rgba(200, 80, 200, 0.85);
+    box-shadow: 0 0 15px #ff9cf5;
+
+}
+
+.HeaderRightPart button {
+    font-family: "Press Start 2P", system-ui;
+    font-size: 12px;
+    color: #ffe3f1;
+    background-color: #8b1e4f;
+    border: 3px solid #1a1033;
+    padding: 10px 16px;
+    box-shadow: 4px 4px 0 #1a1033;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.1s, transform 0.1s;
+}
+
+.HeaderRightPart button:hover {
+    background-color: #d6336c;
+    box-shadow: 4px 4px 0 #1a1033, 0 0 15px #ff9cf5;
+}
+
+.HeaderRightPart button:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
 }
