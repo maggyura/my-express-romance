@@ -22,8 +22,8 @@ Response(200): {"id":"2361783912abbbdd","username":"May"}
 >Frontend: use credentials: include in fetch, so the cookie is sent back to me
 
 ### Errors:
-  - 400 {error: "Fill in both username and password"}
-  - 401 {error: "The username and password don't match"}
+  - 400 {"error": "Fill in both username and password"}
+  - 401 {"error": "The username and password don't match"}
 
 ## Log Out
 Address: POST /api/auth/logout
@@ -57,9 +57,23 @@ Response(201): {"userId":"6321789323..", "date":"2026-12-20",
                 "mood":"joy","text":"I love Michael Jackson"}
 
 ### Errors:
-  - 400:{ error: "Fill in mood and text" }
-  - 400: {error: "Wrong mood"}
+  - 400:{ "error": "Fill in mood and text" }
+  - 400: {"error": "Wrong mood"}
 
+## Edit a note in diary
+Address: PUT /api/diary/:id
+>:id is the _id of the note (from GET /api/diary)
+
+Send: {"mood": "sadness", "text":"I'm burnt out from Ufaz"}
+>Both are optional, send only what was really changed, the date stays the same
+
+Response(200): {"_id":"253617389123..", "userId":"6327323...",
+                "date":"2026-12-21", "mood":"sadness", "text":"I'm burnt out from Ufaz"}
+
+### Errors:
+  - 400 {"error": "Wrong mood or id"}
+  - 401 {"error": "Not logged in"}
+  - 404 {"error": "Note not found"}
 
 ## Get present(имеющиеся) tests
 Address:
