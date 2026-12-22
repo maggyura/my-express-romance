@@ -1,4 +1,5 @@
 const express = require('express');
+const mongo = require('mongoose');//added for deleting
 const router = express.Router();
 const DiaryEntry = require('../models/DiaryEntry');
 const requireAuth = require('../middleware/auth');
