@@ -1,6 +1,7 @@
 import {describe, it, expect, beforeEach, afterEach, vi} from 'vitest';
-await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/profile'));
+import {render, screen, fireEvent, cleanup, waitFor} from '@testing-library/react';
 import {MemoryRouter, useLocation} from 'react-router-dom';
+
 
 import {LoginForm} from '../src/auth/Login.jsx';
 import {Register} from '../src/auth/Register.jsx';

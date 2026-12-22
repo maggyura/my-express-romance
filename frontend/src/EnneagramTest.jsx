@@ -2,6 +2,7 @@ import { enneagramTest } from "./mocks/tests.js";
 import { EnneagramTestDescription} from "./mocks/EnneagramTestDescription.js";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { NewBadge } from "./components/NewBadge.jsx";
 
 export function EnneagramTest() {
     const [curr, setCurr] = useState(0);
@@ -28,6 +29,7 @@ return (
         <div className={"TestCard"}>
             <h1>{result}</h1>
             <p>{EnneagramTestDescription[result]}</p>
+            <NewBadge badge={"Enneagram: " + result} />
             <button className={"PixelButton"} onClick={() => navigate("/")}>Main</button>
         </div>
     </div>
