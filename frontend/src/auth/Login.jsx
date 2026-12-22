@@ -10,12 +10,12 @@ export function LoginForm() {
 
     return (
     <div className={"RegistrationBox"}>
-        <form className={'RegisterForm'} onSubmit={async e => {
+        <form className={'TestCard'} onSubmit={async e => {
       e.preventDefault();
       const response = await fetch('/api/auth/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username, password}), credentials: 'include'});
       if (response.ok) {
         setError("");
-        navigate("/diary")
+        navigate("/")
       }
 
       else {
@@ -35,7 +35,7 @@ export function LoginForm() {
             <input type='password' id="password" name="password" onChange={e => setPassword(e.target.value)} required/>
         </div>
             {error && <p>{error}</p>}
-            <input type="submit" value="Sign in" />
+            <input type="submit" value="Sign in" className={"PixelButton"}/>
         </form>
     </div>
     )
