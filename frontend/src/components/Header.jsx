@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Logout } from '../auth/Logout.jsx'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { MyAvatar } from "./MyAvatar.jsx";
 
 
 
-export function Header() {
+export function Header(props) {
     const [query, setQuery] = useState("");
 
     const navigate = useNavigate();
@@ -31,7 +32,8 @@ export function Header() {
                 {location.pathname !== "/" && <button onClick={() => navigate("/")}>Main</button>}
 
                 <Link to={"/profile"}>
-                <div className={"Avatar"}></div></Link>
+                <div className={"Avatar"}><MyAvatar avatar={props.avatar} mood={props.mood} /></div>
+                </Link>
             <Logout />
             </div>
         </header>

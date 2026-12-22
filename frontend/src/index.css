@@ -842,21 +842,7 @@ input, textarea {
     font-size: 27px;
 }
 
-.DiaryMenu > div {
-    margin-bottom: 12px;
-    padding: 4px 6px;
-    color: #3a1e30;
-    overflow-wrap: anywhere;
-    border: 16px solid transparent;
-    border-image: url("/images/parchment.png") 24 fill / 24px round;
-    image-rendering: pixelated;
-    transition: transform 0.2s, filter 0.2s;
-}
 
-.DiaryMenu > div:hover {
-    transform: translateY(-3px) rotate(-1deg);
-    filter: drop-shadow(0 0 6px #ff9cf5);
-}
 
 .notebook {
     font-family: "Diary Pixel", cursive;
@@ -987,4 +973,152 @@ input, textarea {
 
 .DiaryNote .form::before {
     top: 71px;
+}
+
+.NoteScroll {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    margin: 22px auto 10px;
+    cursor: url("/images/cursor-pointer.png?v=2") 7 1, pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.NoteScroll:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 8px var(--mood));
+}
+
+.ScrollRoll {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    height: 40px;
+    border: solid transparent;
+    border-width: 0 22px;
+    border-image: url("/images/scroll-roll.png") 0 22 fill / 0 22px round;
+    image-rendering: pixelated;
+}
+
+.ScrollSeal {
+    position: absolute;
+    z-index: 2;
+    top: -14px;
+    left: calc(50% - 18px);
+    width: 36px;
+    height: 44px;
+    background: url("/images/note-seal.png") var(--mood);
+    background-blend-mode: hard-light;
+    mask: url("/images/note-seal.png");
+    image-rendering: pixelated;
+    transition: left 0.5s;
+}
+
+.ScrollPaper {
+    height: 0;
+    margin: -8px 20px 0;
+    overflow: hidden;
+    transition: height 0.5s;
+}
+
+.ScrollName {
+    box-sizing: border-box;
+    height: 92px;
+    padding: 18px 6px 0;
+    border: solid transparent;
+    border-width: 0 12px 16px;
+    border-image: url("/images/scroll-paper.png") 0 12 16 fill / 0 12px 16px round;
+    image-rendering: pixelated;
+    font-family: "Diary Pixel", cursive;
+    font-size: 27px;
+    text-align: center;
+    color: #2a1660;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ScrollDate {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 170px;
+    height: 40px;
+    margin: -8px auto 0;
+    border: solid transparent;
+    border-width: 0 32px;
+    border-image: url("/images/note-ribbon.png") 0 32 fill / 0 32px stretch;
+    image-rendering: pixelated;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 10px;
+    line-height: 34px;
+    text-align: center;
+    color: #ffe3f1;
+    white-space: nowrap;
+}
+
+.NoteScroll.open .ScrollPaper {
+    height: 92px;
+}
+
+.NoteScroll.open .ScrollSeal {
+    left: 22px;
+}
+
+.NoteScroll.open .ScrollDate {
+    margin-top: -20px;
+}
+
+.AvatarPicture {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.AvatarBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.AvatarBox p {
+    width: 260px;
+    text-align: center;
+    color: #ffe3f1;
+}
+
+.Avatar {
+    overflow: hidden;
+}
+
+.Avatar .AvatarPicture {
+    background-size: 318%;
+    background-position: 47% 11.5%;
+}
+
+.AvatarBox {
+    flex-direction: column;
+}
+
+.AvatarBox h2 {
+    margin: 0;
+    font-family: "Midnight Letters", system-ui;
+    font-size: 40px;
+    color: #f3e8ff;
+    text-shadow: 0 0 10px #ff9cf5;
+}
+
+.AvatarArrows {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.AvatarButtons .selected {
+    background-color: #c050c8;
+    border-color: #ffe3f1;
+    box-shadow: 0 0 12px #ff9cf5;
 }
