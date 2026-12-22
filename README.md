@@ -13,7 +13,7 @@
 ![Jest](https://img.shields.io/badge/Jest-8B1D5B?style=flat-square&logo=jest&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2F5BD3?style=flat-square&logo=docker&logoColor=white)
 
-### [🌌 Live app](TODO-RENDER-URL) &nbsp;•&nbsp; [🎬 Video](TODO-VIDEO-URL) &nbsp;•&nbsp; [📖 API docs](API.md)
+### [Live app](https://my-automated-romance.onrender.com/) &nbsp;•&nbsp; [Video](TODO-VIDEO-URL) &nbsp;•&nbsp; [API docs](API.md)
 
 [About](#about) · [Features](#features) · [Video](#video) · [Pipeline](#pipeline) · [Run it](#run) · [Tests](#tests) · [Patterns](#patterns) · [Security](#security) · [API](#api) · [Team](#team)
 
@@ -41,13 +41,13 @@
 
 ## Features
 
-- 📔 **Diary:** write as many notes a day as you like, each with a title and a mood, and edit them later
-- 🌧️ **Living moods:** point at a mood and it comes alive, with rain for sadness, flames for anger and roses for calm
-- 🎨 **Your own avatar:** hand-drawn hair, eyes and cloaks, about 2,000 combinations. Its eyes change with the mood of your latest note
-- 🔎 **Search:** find a note by any word in it, from any page with the search bar
-- 🧠 **Personality tests:** MBTI (20 questions) and Enneagram (18 questions), with a description of your result
-- 🔐 **Private by design:** encrypted notes and hashed passwords ([how it works](#security))
-- 🏅 **In progress:** profile badges for finished tests. The API already stores them
+- **Diary:** write as many notes a day as you like, each with a title and a mood, and edit them later
+- **Living moods:** point at a mood and it comes alive, with rain for sadness, flames for anger and roses for calm
+- **Your own avatar:** hand-drawn hair, eyes and cloaks, about 2,000 combinations. Its eyes change with the mood of your latest note
+- **Search:** find a note by any word in it, from any page with the search bar
+- **Personality tests:** MBTI (20 questions) and Enneagram (18 questions), with a description of your result
+- **Private by design:** encrypted notes and hashed passwords ([how it works](#security))
+- **In progress:** profile badges for finished tests. The API already stores them
 
 <a id="video"></a>
 
@@ -72,15 +72,15 @@
 
 ```mermaid
 flowchart LR
-    A["🌿 Branch<br>and commit"] --> B["🔀 Pull request<br>to main"]
-    B --> C{"✅ CI<br>build + Jest"}
+    A[" Branch<br>and commit"] --> B[" Pull request<br>to main"]
+    B --> C{" CI<br>build + Jest"}
     C -- fails --> A
     C -- passes --> D["Merge<br>into main"]
-    D --> E["🐳 CD builds the<br>Docker image"]
-    E --> F["📦 GHCR"]
-    D --> G["☁️ Render<br>auto-deploy"]
-    G --> H["🌌 Live app"]
-    I["📡 UptimeRobot"] -. "checks it is alive" .-> H
+    D --> E[" CD builds the<br>Docker image"]
+    E --> F[" GHCR"]
+    D --> G[" Render<br>auto-deploy"]
+    G --> H[" Live app"]
+    I[" UptimeRobot"] -. "checks it is alive" .-> H
     H -. "if it breaks: rollback" .-> G
 ```
 
