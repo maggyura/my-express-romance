@@ -99,4 +99,24 @@ describe('Login tests',() =>{
         expect(response.headers['set-cookie']).toBeDefined();
     });
 
+    test('rejects login with an incorrect password',async () =>{
+        const passwordHash = await hashPassword('Password123');
+
+        mockUser.findOne.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            passwordHash: passwordHash
+        });
+
+        const response = await request(app)
+            .post('/api/auth/login')
+            .send({
+                username: 'testuser',
+                password: 'WrongPassword123'
+        });
+
+        expect(response.status).toBe(401);
+        expect(response.headers['set-cookie']).toBeUndefined();
+    });
+
 });
