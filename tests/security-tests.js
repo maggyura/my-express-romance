@@ -67,4 +67,15 @@ describe('Security behavior tests',() => {
 
         expect(result).toBe(true);
     });
+
+    //7.incorrect password is rejected
+    test('incorrect password fails verification', async () => {
+        const password = 'MySecretPassword123';
+        const wrongPassword = 'WrongPassword456';
+
+        const storedHash = await hashPassword(password);
+        const result = await verifyPassword(wrongPassword, storedHash);
+
+        expect(result).toBe(false);
+    }); 
 });
