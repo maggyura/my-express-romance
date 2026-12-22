@@ -1098,3 +1098,27 @@ input, textarea {
     background-size: 318%;
     background-position: 47% 11.5%;
 }
+
+.AvatarBox {
+    flex-direction: column;
+}
+
+.AvatarBox h2 {
+    margin: 0;
+    font-family: "Midnight Letters", system-ui;
+    font-size: 40px;
+    color: #f3e8ff;
+    text-shadow: 0 0 10px #ff9cf5;
+}
+
+.AvatarArrows {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.AvatarButtons .selected {
+    background-color: #c050c8;
+    border-color: #ffe3f1;
+    box-shadow: 0 0 12px #ff9cf5;
+}

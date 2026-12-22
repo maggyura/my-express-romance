@@ -124,7 +124,7 @@ useEffect(() => {
             </form>
         </main>
 
-        <div className="DiaryAvatar"><MyAvatar mood={entries.length > 0 ? entries[0].mood : "joy"} /></div>
+        <div className="DiaryAvatar"><MyAvatar mood={entries.length > 0 ? entries[0].mood : null} /></div>
 
         {notFound && <NothingFound onClose={() => setSearchParams({})} />}
     </div>
