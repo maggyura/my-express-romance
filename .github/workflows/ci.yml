@@ -35,3 +35,4 @@ jobs:
 
         env:
           DIARY_ENCRYPTION_KEY: ${{ secrets.DIARY_ENCRYPTION_KEY_TEST }}
+          APP_VERSION: test-version

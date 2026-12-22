@@ -34,6 +34,12 @@ app.use(logger("short"));
 app.get('/api/health', function(req, res){
    res.json({status: 'ok'});
 });
+
+//show the app version in every response
+app.use(function(req, res, next){
+    res.setHeader('X-App-Version', process.env.APP_VERSION.slice(0, 7));
+    next();
+});
 //3. to be able to read JSON
 app.use(express.json());
 app.use(cookieParser());

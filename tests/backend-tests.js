@@ -11,32 +11,24 @@ const mockUser = {
 
 jest.mock('../src/models/User', () => mockUser);
 
-jest.mock('../src/models/DiaryEntry', () => ({
+jest.mock('../src/models/DiaryEntry',() =>({
     create: jest.fn(),
     find: jest.fn(),
     findOne: jest.fn(),
-    deleteOne: jest.fn()
-}));
+    deleteOne: jest.fn()}));
 
 const DiaryEntry = require('../src/models/DiaryEntry');
-
 const request = require('supertest');
 const app = require('../src/index');
 
 describe('Registration tests',() =>{
-
     beforeEach(() => {
         jest.clearAllMocks();
     });
-
     test('registers a new user successfully', async () => {
-
         mockUser.findOne.mockResolvedValue(null);
-
-        mockUser.create.mockResolvedValue({
-            _id: '507f1f77bcf86cd799439011',
-            username: 'testuser'
-        });
+        mockUser.create.mockResolvedValue({_id: '507f1f77bcf86cd799439011',
+            username: 'testuser'});
 
         const response = await request(app)
             .post('/api/auth/register')
@@ -51,18 +43,13 @@ describe('Registration tests',() =>{
     });
 
     test('does not register a user with an existing username', async () => {
-
         mockUser.findOne.mockResolvedValue({
             _id: '507f1f77bcf86cd799439011',
-            username: 'testuser'
-        });
+            username: 'testuser'});
 
         const response = await request(app)
             .post('/api/auth/register')
-            .send({
-                username: 'testuser',
-                password: 'Password123'
-            });
+            .send({username: 'testuser',password: 'Password123'});
 
         expect(response.status).toBe(409);
         expect(mockUser.create).not.toHaveBeenCalled();
@@ -71,11 +58,7 @@ describe('Registration tests',() =>{
     test('rejects registration with missing fields', async () => {
         const response = await request(app)
             .post('/api/auth/register')
-            .send({
-                username: '',
-                password: ''
-            });
-
+            .send({username: '',password: ''});
         expect(response.status).toBe(400);
         expect(mockUser.create).not.toHaveBeenCalled();
     });
@@ -83,25 +66,19 @@ describe('Registration tests',() =>{
 });
 
 describe('Login tests',() =>{
-    beforeEach(() => {
+    beforeEach(()=>{
         jest.clearAllMocks();
     });
-
     test('logs in a user successfully',async () =>{
         const passwordHash = await hashPassword('Password123');
-
         mockUser.findOne.mockResolvedValue({
             _id: '507f1f77bcf86cd799439011',
             username: 'testuser',
             passwordHash: passwordHash
         });
-
         const response = await request(app)
             .post('/api/auth/login')
-            .send({
-                username: 'testuser',
-                password: 'Password123'
-            });
+            .send({username: 'testuser',password: 'Password123'});
 
         expect(response.status).toBe(200);
         expect(response.body.username).toBe('testuser');
@@ -111,41 +88,30 @@ describe('Login tests',() =>{
 
     test('rejects login with an incorrect password',async () =>{
         const passwordHash = await hashPassword('Password123');
-
         mockUser.findOne.mockResolvedValue({
             _id: '507f1f77bcf86cd799439011',
             username: 'testuser',
-            passwordHash: passwordHash
-        });
-
+            passwordHash: passwordHash});
         const response = await request(app)
             .post('/api/auth/login')
-            .send({
-                username: 'testuser',
-                password: 'WrongPassword123'
-        });
-
+            .send({username: 'testuser',
+                password: 'WrongPassword123'});
         expect(response.status).toBe(401);
         expect(response.headers['set-cookie']).toBeUndefined();
     });
 
     test('rejects login when user does not exist', async () => {
         mockUser.findOne.mockResolvedValue(null);
-
         const response = await request(app)
             .post('/api/auth/login')
-            .send({
-                username: 'unknownuser',
-                password: 'Password123'
-            });
-
+            .send({username: 'unknownuser',
+                password: 'Password123'});
         expect(response.status).toBe(401);
         expect(response.headers['set-cookie']).toBeUndefined();
     });
 
     test('logs out a user successfully',async () =>{
-        const response = await request(app)
-            .post('/api/auth/logout');
+        const response = await request(app).post('/api/auth/logout');
         expect(response.status).toBe(200);
         expect(response.body.message).toBe('Logged out');
         expect(response.headers['set-cookie']).toBeDefined();
