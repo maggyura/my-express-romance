@@ -25,4 +25,14 @@ describe('Security behavior tests',() => {
         expect(encryptedText).not.toContain(originalText);
     });
 
+    //3.same text produces different encrypted results
+    test('same text is encrypted differently each time',() =>{
+        const originalText = 'Hello world';
+
+        const firstEncryption = encrypt(originalText);
+        const secondEncryption = encrypt(originalText);
+
+        expect(firstEncryption).not.toBe(secondEncryption);
+    });
+
 });
