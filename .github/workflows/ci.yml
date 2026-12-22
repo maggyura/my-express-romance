@@ -32,3 +32,6 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+        env:
+          DIARY_ENCRYPTION_KEY: ${{ secrets.DIARY_ENCRYPTION_KEY_TEST }}
