@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "jest"
+  "test": "jest"
+  },
+  "jest": {
+  "testRegex": "(/tests/.*|(\\.|/)(test|spec|tests))\\.js$"
   },
   "repository": {
     "type": "git",
