@@ -366,3 +366,35 @@ describe('Diary tests',() =>{
         });
     });
 });
+describe('Badges tests',() =>{
+    beforeEach(() =>{
+        jest.clearAllMocks();
+    });
+    test('adds a new badge successfully', async () => {
+
+        mockUser.findOne.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            passwordHash: await hashPassword('Password123')
+        });
+
+        const loginResponse = await request(app)
+            .post('/api/auth/login')
+            .send({username: 'testuser',password: 'Password123'});
+
+        const cookie = loginResponse.headers['set-cookie'];
+        const user = {
+            _id: '507f1f77bcf86cd799439011',
+            badges: [],
+            save: jest.fn().mockResolvedValue(true)
+        };
+        mockUser.findById.mockResolvedValue(user);
+        const response = await request(app)
+            .post('/api/badges')
+            .set('Cookie', cookie)
+            .send({badge: 'first_entry'});
+        expect(response.status).toBe(200);
+        expect(response.body.badges).toContain('first_entry');
+        expect(user.save).toHaveBeenCalled();
+    });
+});
