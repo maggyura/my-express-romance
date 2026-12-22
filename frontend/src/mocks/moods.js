@@ -1,8 +1,9 @@
 export const moods = {
-   "joy": "#FFD54F",
-"sadness": "#2F5BD3",
-"indifference": "#BDBDBD",
-"anxiety": "#5A4FCF",
-"anger": "#E57373",
-"calm": "#4DD0C4"
+    "joy": "#F9D76D",
+    "sadness": "#5F82D9",
+    "indifference": "#C3C2C7",
+    "anxiety": "#8175D4",
+    "anger": "#E48A8E",
+    "calm": "#74D3C9"
 }
+

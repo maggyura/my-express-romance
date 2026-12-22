@@ -1,20 +1,37 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom'
-
 import { Logout } from '../auth/Logout.jsx'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 
 
 export function Header() {
     const [query, setQuery] = useState("");
 
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    function handleSearch(e) {
+        if (e.key === "Enter") {
+            navigate("/diary?search=" + encodeURIComponent(query.trim()));
+        }
+    }
+
     return (
 
 
 
         <header className={"header"}>
-            <input className={"input"} type={"search"} placeholder={"search"} value={query} onChange={e => setQuery(e.target.value)}/>
-            <div className={"HeaderRightPart"}><Link to={"/profile"}><div className={"Avatar"}></div></Link>
+            <input className={"input"}
+                   type={"search"}
+                   placeholder={"search"}
+                   value={query}
+                   onChange={e => setQuery(e.target.value)}
+                   onKeyDown={handleSearch} />
+            <div className={"HeaderRightPart"}>
+                {location.pathname !== "/" && <button onClick={() => navigate("/")}>Main</button>}
+
+                <Link to={"/profile"}>
+                <div className={"Avatar"}></div></Link>
             <Logout />
             </div>
         </header>
