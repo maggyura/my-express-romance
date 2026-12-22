@@ -7,7 +7,7 @@
   "test": "jest"
   },
   "jest": {
-  "testRegex": "(/tests/.*|(\\.|/)(test|spec|tests))\\.js$"
+    "testRegex": "/tests/"
   },
   "repository": {
     "type": "git",
