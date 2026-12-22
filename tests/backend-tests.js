@@ -119,4 +119,17 @@ describe('Login tests',() =>{
         expect(response.headers['set-cookie']).toBeUndefined();
     });
 
+    test('rejects login when user does not exist', async () => {
+        mockUser.findOne.mockResolvedValue(null);
+
+        const response = await request(app)
+            .post('/api/auth/login')
+            .send({
+                username: 'unknownuser',
+                password: 'Password123'
+            });
+
+        expect(response.status).toBe(401);
+        expect(response.headers['set-cookie']).toBeUndefined();
+    });
 });
