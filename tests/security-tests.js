@@ -49,4 +49,12 @@ describe('Security behavior tests',() => {
         expect(() => decrypt(modifiedText)).toThrow();
     });
 
+    //5.password isnt stored in plain text
+    test('password is not visible in its hash', async () => {
+        const password = 'MySecretPassword123';
+
+        const storedHash = await hashPassword(password);
+
+        expect(storedHash).not.toContain(password);
+    });
 });
