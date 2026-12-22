@@ -1122,3 +1122,140 @@ input, textarea {
     border-color: #ffe3f1;
     box-shadow: 0 0 12px #ff9cf5;
 }
+
+.header .input {
+    box-sizing: border-box;
+    height: 48px;
+    margin: 4px;
+    padding: 0 16px 0 58px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 14px;
+    color: #ffe3f1;
+    background: #2a1660 url("/images/search-icon.png") 16px center / 30px no-repeat;
+    image-rendering: pixelated;
+    border: none;
+    border-radius: 0;
+    box-shadow:
+        0 -4px 0 #8b3a9c, 0 4px 0 #8b3a9c,
+        -4px 0 0 #8b3a9c, 4px 0 0 #8b3a9c,
+        inset 0 4px 0 #1a1033;
+}
+
+.header .input::placeholder {
+    color: #a98bd0;
+}
+
+.header .input:focus {
+    outline: none;
+    background-color: #3a1f80;
+    box-shadow:
+        0 -4px 0 #ff9cf5, 0 4px 0 #ff9cf5,
+        -4px 0 0 #ff9cf5, 4px 0 0 #ff9cf5,
+        inset 0 4px 0 #1a1033,
+        0 0 18px 4px rgba(255, 156, 245, 0.5);
+}
+
+.header .input::-webkit-search-cancel-button {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: conic-gradient(#ff9cf5 0 0) center / 100% 4px no-repeat,
+                conic-gradient(#ff9cf5 0 0) center / 4px 100% no-repeat;
+    transform: rotate(45deg);
+}
+
+/* ===== MBTI result ===== */
+.MBTIhero {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    clip-path: inset(-20px -4px -4px -4px);
+}
+
+/* coloured panel with falling particles */
+.MBTIhero::before {
+    content: "";
+    position: absolute;
+    inset: 50px 0 0 0;
+    background: var(--bg) var(--particles);
+    image-rendering: pixelated;
+    box-shadow: 0 0 0 4px var(--line);
+    animation: mbtiPanel 0.4s steps(6) both, mbtiFall 5s linear 0.4s infinite;
+}
+
+/* side and bottom frame above the character */
+.MBTIhero::after {
+    content: "";
+    position: absolute;
+    inset: 50px 0 0 0;
+    box-shadow: -4px 0 0 var(--line), 4px 0 0 var(--line), 0 4px 0 var(--line);
+}
+
+/* the character: jumps out, then keeps moving */
+.MBTIpic {
+    position: absolute;
+    left: 0;
+    bottom: -14px;
+    width: 100%;
+    height: 112%;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    transform-origin: 50% 100%;
+    animation:
+        mbtiJump 0.9s ease-out 0.4s both,
+        var(--move) var(--time) ease-in-out 1.4s infinite;
+}
+
+.MBTIhero ~ h1 { animation: mbtiTitle 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) 1s both; }
+.MBTIhero ~ p  { animation: mbtiText 0.6s ease 1.3s both; }
+
+/* colours of the four groups */
+.MBTIhero.NT { --bg: #e0cdfb; --line: #7a4be0; --particles: url("/images/mbti/NT.png"); }
+.MBTIhero.NF { --bg: #dff7d7; --line: #2f9a78; --particles: url("/images/mbti/NF.png"); }
+.MBTIhero.SJ { --bg: #b9e0fb; --line: #1f5fb5; --particles: url("/images/mbti/SJ.png"); }
+.MBTIhero.SP { --bg: #ffe6c4; --line: #c05a1a; --particles: url("/images/mbti/SP.png"); }
+
+/* each type has its own character */
+.INTJ { --move: mbtiBreathe; --time: 4s; }
+.INTP { --move: mbtiLean;    --time: 3.4s; }
+.ENTJ { --move: mbtiTilt;    --time: 2.6s; }
+.ENTP { --move: mbtiWiggle;  --time: 2.4s; }
+.INFJ { --move: mbtiNod;     --time: 5s; }
+.INFP { --move: mbtiSway;    --time: 4.5s; }
+.ENFJ { --move: mbtiLean;    --time: 2s; }
+.ENFP { --move: mbtiHop;     --time: 1.1s; }
+.ISTJ { --move: mbtiNod;     --time: 3.4s; }
+.ISFJ { --move: mbtiBreathe; --time: 3s; }
+.ESTJ { --move: mbtiTilt;    --time: 2.2s; }
+.ESFJ { --move: mbtiLaugh;   --time: 1.6s; }
+.ISTP { --move: mbtiSway;    --time: 3.2s; }
+.ISFP { --move: mbtiWiggle;  --time: 3.6s; }
+.ESTP { --move: mbtiLean;    --time: 3s; }
+.ESFP { --move: mbtiDance;   --time: 1.4s; }
+
+@keyframes mbtiPanel { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes mbtiFall  { to { background-position: 0 120px; } }
+@keyframes mbtiJump {
+    0%   { translate: 0 115%; scale: 1; }
+    45%  { translate: 0 0; scale: 0.96 1.1; }
+    65%  { scale: 1.04 0.92; }
+    82%  { scale: 0.99 1.03; }
+    100% { translate: 0 0; scale: 1; }
+}
+@keyframes mbtiTitle { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes mbtiText  { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes mbtiBreathe { 50% { transform: scaleY(1.03); } }
+@keyframes mbtiNod     { 40%, 60% { transform: scaleY(0.96) rotate(1deg); } }
+@keyframes mbtiSway    { 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+@keyframes mbtiTilt    { 30%, 60% { transform: rotate(3deg); } }
+@keyframes mbtiLean    { 50% { transform: scale(1.06); } }
+@keyframes mbtiHop     { 40% { transform: scaleY(1.07); } 80% { transform: scaleY(0.96); } }
+@keyframes mbtiWiggle  { 10%, 30% { transform: rotate(-2.5deg); } 20%, 40% { transform: rotate(2.5deg); } 50% { transform: none; } }
+@keyframes mbtiLaugh   { 10%, 30%, 50% { transform: scaleY(0.96); } 20%, 40%, 60% { transform: scaleY(1.03); } }
+@keyframes mbtiDance   { 25% { transform: rotate(-2.5deg) scaleY(1.05); } 50% { transform: none; } 75% { transform: rotate(2.5deg) scaleY(1.05); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .MBTIhero::before, .MBTIpic, .MBTIhero ~ h1, .MBTIhero ~ p { animation: none; }
+}

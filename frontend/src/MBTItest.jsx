@@ -22,9 +22,14 @@ export function MBTItest() {
                             ((score["N"] > score["S"]) ? "N" : "S") +
                             ((score["T"] > score["F"]) ? "T" : "F") +
                             ((score["J"] > score["P"]) ? "J" : "P")
+
+            const group = result[1] === "N" ? "N" + result[2] : "S" + result[3]
             return (
                 <div className={"RegistrationBox"}>
                     <div className={"TestCard"}>
+                        <div className={"MBTIhero " + result + " " + group}>
+    <div className={"MBTIpic"} style={{ backgroundImage: `url(/images/mbti/${result}.webp)` }}></div>
+</div>
                         <h1>{ result}</h1>
                         <p>{ MBTItypesDescription[result] }</p>
                         <button className={"PixelButton"} onClick={() => navigate("/")}>Main</button>
