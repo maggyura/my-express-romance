@@ -5,6 +5,8 @@ import { moods } from "./mocks/moods.js";
 import { Header } from "./components/Header.jsx";
 import { NothingFound } from "./components/NothingFound.jsx";
 import { useSearchParams} from "react-router-dom";
+import { NoteScroll } from "./components/NoteScroll.jsx";
+import { MyAvatar } from "./components/MyAvatar.jsx";
 
 
 export function Diary() {
@@ -82,11 +84,11 @@ useEffect(() => {
     return (
     <div className="DiaryPage">
         <div className="DiaryHeader"><Header /></div>
-       
 
-        <aside className="DiaryMenu">
+
+    <aside className="DiaryMenu">
     {found.map((entry) => (
-        <div key={entry._id} onClick={() => openEntry(entry)}>{entry.mood + " — " + entry.text.split("\n")[0]}</div>
+        <NoteScroll key={entry._id} entry={entry} open={editingId === entry._id} onClick={() => openEntry(entry)} />
     ))}
 </aside>
 
@@ -122,7 +124,7 @@ useEffect(() => {
             </form>
         </main>
 
-        <div className="DiaryAvatar">Avatar</div>
+        <div className="DiaryAvatar"><MyAvatar mood={entries.length > 0 ? entries[0].mood : "joy"} /></div>
 
         {notFound && <NothingFound onClose={() => setSearchParams({})} />}
     </div>
