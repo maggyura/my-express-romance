@@ -11,6 +11,15 @@ const mockUser = {
 
 jest.mock('../src/models/User', () => mockUser);
 
+jest.mock('../src/models/DiaryEntry', () => ({
+    create: jest.fn(),
+    find: jest.fn(),
+    findOne: jest.fn(),
+    deleteOne: jest.fn()
+}));
+
+const DiaryEntry = require('../src/models/DiaryEntry');
+
 const request = require('supertest');
 const app = require('../src/index');
 
@@ -216,6 +225,43 @@ describe('Profile tests',() =>{
         expect(response.status).toBe(200);
         expect(response.body.avatar).toEqual(avatar);
         expect(updatedUser.save).toHaveBeenCalled();
+    });
+
+});
+describe('Diary tests',() =>{
+    beforeEach(() => {
+        jest.clearAllMocks();
+    });
+    test('creates a diary entry successfully',async () =>{
+        mockUser.findOne.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            passwordHash: await hashPassword('Password123')
+        });
+
+        const loginResponse = await request(app)
+            .post('/api/auth/login')
+            .send({
+                username: 'testuser',
+                password: 'Password123'
+            });
+        const cookie = loginResponse.headers['set-cookie'];
+        DiaryEntry.create.mockImplementation(async (data) => ({
+            _id: '607f1f77bcf86cd799439011',
+            ...data
+        }));
+        const response = await request(app)
+            .post('/api/diary')
+            .set('Cookie', cookie)
+            .send({
+                mood: 'joy',
+                text: 'Today was a good day!'
+            });
+
+        expect(response.status).toBe(201);
+        expect(response.body.mood).toBe('joy');
+        expect(response.body.text).toBe('Today was a good day!');
+        expect(DiaryEntry.create).toHaveBeenCalled();
     });
 
 });
