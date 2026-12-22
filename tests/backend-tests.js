@@ -56,4 +56,16 @@ describe('Registration tests',() =>{
         expect(mockUser.create).not.toHaveBeenCalled();
     });
 
+    test('rejects registration with missing fields', async () => {
+        const response = await request(app)
+            .post('/api/auth/register')
+            .send({
+                username: '',
+                password: ''
+            });
+
+        expect(response.status).toBe(400);
+        expect(mockUser.create).not.toHaveBeenCalled();
+    });
+
 });
