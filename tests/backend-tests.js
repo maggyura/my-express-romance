@@ -38,4 +38,22 @@ describe('Registration tests',() =>{
         expect(mockUser.create).toHaveBeenCalled();
     });
 
+    test('does not register a user with an existing username', async () => {
+
+        mockUser.findOne.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser'
+        });
+
+        const response = await request(app)
+            .post('/api/auth/register')
+            .send({
+                username: 'testuser',
+                password: 'Password123'
+            });
+
+        expect(response.status).toBe(409);
+        expect(mockUser.create).not.toHaveBeenCalled();
+    });
+
 });
