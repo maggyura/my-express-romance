@@ -16,4 +16,13 @@ describe('Security behavior tests',() => {
         expect(decryptedText).toBe(originalText);
     });
 
+    //2.original text is not visible in encrypted data
+    test('encrypted text does not contain the original text', () => {
+        const originalText = 'My secret diary entry';
+
+        const encryptedText = encrypt(originalText);
+
+        expect(encryptedText).not.toContain(originalText);
+    });
+
 });
