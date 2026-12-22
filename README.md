@@ -345,6 +345,6 @@ my-express-romance/
 <div align="center">
 <br>
 
-*made with 💜, stardust and a few too many merge commits*
+*made with love for human creativity and a few too many merge commits*
 
 </div>
