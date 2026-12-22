@@ -7,6 +7,7 @@ import { NothingFound } from "./components/NothingFound.jsx";
 import { useSearchParams} from "react-router-dom";
 import { NoteScroll } from "./components/NoteScroll.jsx";
 import { MyAvatar } from "./components/MyAvatar.jsx";
+import { ConfirmDelete } from "./components/ConfirmDelete.jsx";
 
 
 export function Diary() {
@@ -16,6 +17,7 @@ export function Diary() {
     const [text, setText] = useState("");
     const [title, setTitle] = useState("");
     const [error, setError] = useState("");
+    const [confirming, setConfirming] = useState(false);
 
     const [loaded, setLoaded] = useState(false);
     const [searchParams, setSearchParams] = useSearchParams();
@@ -54,6 +56,17 @@ const notFound = loaded && search !== "" && found.length === 0;
         setEditingId(null)
         setText("")
         setTitle("")
+    }
+}
+
+async function handleDelete() {
+    setConfirming(false)
+    const response = await fetch('/api/diary/' + editingId, {method: 'DELETE', credentials: 'include'})
+    if (response.ok) {
+        setEntries(entries.filter((entry) => entry._id !== editingId))
+        setEditingId(null)
+        setTitle("")
+        setText("")
     }
 }
 
@@ -119,13 +132,14 @@ useEffect(() => {
 
 <div className={"diaryForm"}>
     <button type="submit">{editingId ? "Save" : "Add"}</button>
-    {editingId && <button type="button" onClick={() => { setEditingId(null); setTitle(""); setText("") }}>Cancel</button>}
+{editingId && <button type="button" onClick={() => { setEditingId(null); setTitle(""); setText("") }}>Cancel</button>}
+{editingId && <button type="button" onClick={() => setConfirming(true)}>Delete</button>}
 </div>
             </form>
         </main>
 
         <div className="DiaryAvatar"><MyAvatar mood={entries.length > 0 ? entries[0].mood : null} /></div>
-
+        {confirming && <ConfirmDelete onConfirm={handleDelete} onClose={() => setConfirming(false)} />}
         {notFound && <NothingFound onClose={() => setSearchParams({})} />}
     </div>
 );
