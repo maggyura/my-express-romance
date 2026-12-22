@@ -103,10 +103,15 @@ Response(200): {"username":"May","avatar": null, "badges":["MBTI":"ISFP","Enneag
 ## Save my avatar / Create (Either way it just replaces the value of null in the db)
 Address: PUT /api/profile/avatar
 
-Send: {"avatar": {"hairColor":"Black", "hairType":"curly"...}}
->avatar parts are not ready yet
+Send: {"avatar": 
+        {"hairType": "short", "hairColor": "black", "eyeColor": "green", "сloakColor": "red"}
+      }
+>Frontend will have to define the layers positions and how avatar behaves for each emotion
+>Layers: back hair(if exists) -> body -> cloak -> eyes -> front hair
 
-Response(200):{"avatar": {"hairColor":"Black", "hairType":"curly"...}
+Response(200):{"avatar": 
+        {"hairType": "short", "hairColor": "black", "eyeColor": "green", "сloakColor": "red"}
+      }
 
 ### Errors:
   - 400 {"error": "No avatar"}
