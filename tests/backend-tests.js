@@ -339,4 +339,30 @@ describe('Diary tests',() =>{
         expect(response.body.text).toBe('Updated diary text');
         expect(entry.save).toHaveBeenCalled();
     });
+
+    test('deletes a diary entry successfully',async () =>{
+        mockUser.findOne.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            passwordHash: await hashPassword('Password123')
+        });
+        const loginResponse = await request(app)
+            .post('/api/auth/login')
+            .send({
+                username: 'testuser',
+                password: 'Password123'
+            });
+        const cookie = loginResponse.headers['set-cookie'];
+        DiaryEntry.deleteOne.mockResolvedValue({deletedCount: 1});
+        const response = await request(app)
+            .delete('/api/diary/607f1f77bcf86cd799439011')
+            .set('Cookie', cookie);
+        expect(response.status).toBe(200);
+        expect(response.body.message).toBe('Note deleted');
+
+        expect(DiaryEntry.deleteOne).toHaveBeenCalledWith({
+            _id: '607f1f77bcf86cd799439011',
+            userId: '507f1f77bcf86cd799439011'
+        });
+    });
 });
