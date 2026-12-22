@@ -57,4 +57,14 @@ describe('Security behavior tests',() => {
 
         expect(storedHash).not.toContain(password);
     });
+
+    //6.correct password is accepted
+    test('correct password passes verification', async () => {
+        const password = 'MySecretPassword123';
+
+        const storedHash = await hashPassword(password);
+        const result = await verifyPassword(password, storedHash);
+
+        expect(result).toBe(true);
+    });
 });
