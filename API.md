@@ -75,13 +75,25 @@ Response(200): {"_id":"253617389123..", "userId":"6327323...",
   - 401 {"error": "Not logged in"}
   - 404 {"error": "Note not found"}
 
+## Delete a note in diary
+Address: DELETE /api/diary/:id
+
+Send: {"_id":"273...", "userId": "6327323..."}
+>_id is a diary note id
+
+Response(200): {"message":"Note deleted"}
+
+### Errors:
+  - 400 {"error": "Wrong id"}
+  - 401 {"error": "Not logged in"}
+  - 404 {"error": "Note not found"}
 
 ## Get my profile (needs login)
 Address: GET /api/profile
 
 Send: nothing
 
-Response(200): {"username":"May","avatar": null, "badges":["MBTI":"ISFP","Enneagram":"4w3"]}
+Response(200): {"username":"May","avatar": null, "badges":["MBTI":"ISFP","Enneagram":"4"]}
 >Avatar is an object. It is null if the user have not created yet. If it's not created yet => Show the avatar creation screen after the registration
 
 ### Errors:
@@ -91,25 +103,32 @@ Response(200): {"username":"May","avatar": null, "badges":["MBTI":"ISFP","Enneag
 ## Save my avatar / Create (Either way it just replaces the value of null in the db)
 Address: PUT /api/profile/avatar
 
-Send: {"avatar": {"hairColor":"Black", "hairType":"curly"...}}
->avatar parts are not ready yet
+Send: {"avatar": 
+        {"hairType": "short", "hairColor": "black", "eyeColor": "gre    en", "сloakColor": "red"}
+      }
+>Frontend will have to define the layers positions and how avatar behaves for each emotion
+>Layers: back hair(if exists) -> body -> cloak -> eyes -> front hair
 
-Response(200):{"avatar": {"hairColor":"Black", "hairType":"curly"...}
+Response(200):{"avatar": 
+        {"hairType": "short", "hairColor": "black", "eyeColor": "green", "cloakColor": "red"}
+      }
 
 ### Errors:
   - 400 {"error": "No avatar"}
   - 401 {"error": "Not logged in"}
 
-## Get present(имеющиеся) tests
-Address:
-Send: {}
-Response: {}
-
 
 ## Save test result and add a badge
-Address:
-Send: {}
-Response: {}
+Address: POST /api/badges
 
+Send: {"badge":
+            "MBTI": "ISFP"}
+
+Response: {"badges": ["MBTI: ISFP", "Enneagram: 4"]}
+>User's full list of badges
+
+### Errors:
+- 400 {"error": "No badge"}
+- 401 {"error": "Not logged in"}
 
 

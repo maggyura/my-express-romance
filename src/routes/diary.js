@@ -1,4 +1,5 @@
 const express = require('express');
+const mongo = require('mongoose');//added for deleting
 const router = express.Router();
 const DiaryEntry = require('../models/DiaryEntry');
 const requireAuth = require('../middleware/auth');
@@ -84,6 +85,30 @@ router.put('/:id', requireAuth, async (request, response)=>{
     }
 
 
+});
+
+//deleting a note
+router.delete('/:id',requireAuth,async (request, response)=>{
+    if(!mongo.isValidObjectId(request.params.id)){
+        return response.status(400).json({
+            error: "Wrong id"
+        });
+    }
+
+    const result = await DiaryEntry.deleteOne({
+        _id: request.params.id,
+        userId: request.userId
+    });
+    // if nothing was deleted, then such note does not exist
+    if(result.deletedCount === 0){
+        return response.status(404).json({
+            error: "Note not found"
+        });
+    }
+
+    response.status(200).json({
+        message: "Note deleted"
+    });
 });
 
 module.exports = router;

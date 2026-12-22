@@ -6,4 +6,23 @@ const requireAuth = require('../middleware/auth');
 //save a badge after the result of the test
 router.post('/', requireAuth, async (request, response)=>{
    const badge= request.body.badge;
-}); //TODO: to finish!!! after API.md profile block
+
+   if(!badge){
+      return response.status(400).json({
+         error:"No badge"
+      });
+   }
+
+   const user = await User.findById(request.userId);
+
+   //add the badge if only the user doesn't have it yet
+   if(!user.badges.includes(badge)){
+      user.badges.push(badge);
+      await user.save();
+   }
+   response.json({
+      badges: user.badges
+   });
+});
+
+module.exports = router;
