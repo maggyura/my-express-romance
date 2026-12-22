@@ -365,6 +365,30 @@ describe('Diary tests',() =>{
             userId: '507f1f77bcf86cd799439011'
         });
     });
+
+    test('does not update another user\'s diary entry',async () =>{
+        mockUser.findOne.mockResolvedValue({_id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            passwordHash: await hashPassword('Password123')});
+
+        const loginResponse = await request(app)
+            .post('/api/auth/login')
+            .send({username: 'testuser',password: 'Password123'});
+
+        const cookie = loginResponse.headers['set-cookie'];
+        DiaryEntry.findOne.mockResolvedValue(null);
+        const response = await request(app)
+            .put('/api/diary/607f1f77bcf86cd799439011')
+            .set('Cookie', cookie)
+            .send({mood: 'calm',text: 'Trying to edit another user entry'});
+
+        expect(response.status).toBe(404);
+        expect(response.body.error).toBe('Note not found');
+
+        expect(DiaryEntry.findOne).toHaveBeenCalledWith({
+            _id: '607f1f77bcf86cd799439011',
+            userId: '507f1f77bcf86cd799439011'});
+    });
 });
 describe('Badges tests',() =>{
     beforeEach(() =>{
