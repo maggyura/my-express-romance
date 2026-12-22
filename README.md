@@ -13,7 +13,7 @@
 ![Jest](https://img.shields.io/badge/Jest-8B1D5B?style=flat-square&logo=jest&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2F5BD3?style=flat-square&logo=docker&logoColor=white)
 
-### [Live app](https://my-automated-romance.onrender.com/) &nbsp;•&nbsp; [Video](TODO-VIDEO-URL) &nbsp;•&nbsp; [API docs](API.md)
+### [Live app](https://my-automated-romance.onrender.com/) &nbsp;•&nbsp; [Video](https://drive.google.com/drive/folders/1XvJdJpBvfji9C7WuKy65QinH3BAJIcsO) &nbsp;•&nbsp; [API docs](API.md)
 
 [About](#about) · [Features](#features) · [Video](#video) · [Pipeline](#pipeline) · [Run it](#run) · [Tests](#tests) · [Patterns](#patterns) · [Security](#security) · [API](#api) · [Team](#team)
 
