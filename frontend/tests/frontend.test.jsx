@@ -1,5 +1,5 @@
 import {describe, it, expect, beforeEach, afterEach, vi} from 'vitest';
-import {render, screen, fireEvent, cleanup} from '@testing-library/react';
+await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/profile'));
 import {MemoryRouter, useLocation} from 'react-router-dom';
 
 import {LoginForm} from '../src/auth/Login.jsx';
@@ -92,7 +92,7 @@ describe('Register tests',() =>{
         });
         fireEvent.click(screen.getByRole('button', { name: /sign up/i }));
 
-        expect(await screen.findByTestId('location')).toHaveTextContent('/auth/login');
+        await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/profile'));
         expect(fetch).toHaveBeenCalledWith(
             '/api/auth/register',
             expect.objectContaining({
