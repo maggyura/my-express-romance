@@ -104,13 +104,13 @@ Response(200): {"username":"May","avatar": null, "badges":["MBTI":"ISFP","Enneag
 Address: PUT /api/profile/avatar
 
 Send: {"avatar": 
-        {"hairType": "short", "hairColor": "black", "eyeColor": "green", "сloakColor": "red"}
+        {"hairType": "short", "hairColor": "black", "eyeColor": "gre    en", "сloakColor": "red"}
       }
 >Frontend will have to define the layers positions and how avatar behaves for each emotion
 >Layers: back hair(if exists) -> body -> cloak -> eyes -> front hair
 
 Response(200):{"avatar": 
-        {"hairType": "short", "hairColor": "black", "eyeColor": "green", "сloakColor": "red"}
+        {"hairType": "short", "hairColor": "black", "eyeColor": "green", "cloakColor": "red"}
       }
 
 ### Errors:
