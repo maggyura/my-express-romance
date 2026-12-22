@@ -132,4 +132,12 @@ describe('Login tests',() =>{
         expect(response.status).toBe(401);
         expect(response.headers['set-cookie']).toBeUndefined();
     });
+
+    test('logs out a user successfully',async () =>{
+        const response = await request(app)
+            .post('/api/auth/logout');
+        expect(response.status).toBe(200);
+        expect(response.body.message).toBe('Logged out');
+        expect(response.headers['set-cookie']).toBeDefined();
+    });
 });
