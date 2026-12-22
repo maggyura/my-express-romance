@@ -11,10 +11,17 @@ const parts = {
     eyeColor: ["black", "blue", "brown", "gray", "green"],
     cloakColor: ["black", "blue", "darkBlue", "gray", "green", "orange", "pink", "purple", "red", "yellow"],
 };
+const names = {
+    hairType: "Hair",
+    hairColor: "Hair colour",
+    eyeColor: "Eyes",
+    cloakColor: "Cloak",
+};
 
 export function Profile() {
     const [mood, setMood] = useState("joy");
 const [saved, setSaved] = useState(false);
+const [loaded, setLoaded] = useState(false);
 
     const [avatar, setAvatar] = useState({
     hairType: "Farhad",
@@ -34,21 +41,20 @@ function change(step) {
 
     useEffect(() => {
     async function loadProfile() {
-        const profileResponse = await fetch("/api/profile", { credentials: "include" });
-        if (profileResponse.ok) {
-            const profile = await profileResponse.json();
-            if (profile.avatar) {
-                setAvatar(profile.avatar);
-            }
-        }
+        const [profileResponse, diaryResponse] = await Promise.all([
+            fetch("/api/profile", { credentials: "include" }),
+            fetch("/api/diary", { credentials: "include" }),
+        ]);
+        const profile = profileResponse.ok ? await profileResponse.json() : {};
+        const entries = diaryResponse.ok ? await diaryResponse.json() : [];
 
-        const diaryResponse = await fetch("/api/diary", { credentials: "include" });
-        if (diaryResponse.ok) {
-            const entries = await diaryResponse.json();
-            if (entries.length > 0) {
-                setMood(entries[0].mood);
-            }
+        if (profile.avatar) {
+            setAvatar(profile.avatar);
         }
+        if (entries.length > 0) {
+            setMood(entries[0].mood);
+        }
+        setLoaded(true);
     }
     loadProfile();
 }, []);
@@ -65,28 +71,37 @@ async function saveAvatar() {
 
     return (
         <div className={"ProfilePage"}>
-        <Header></Header>
+        <Header avatar={loaded ? avatar : null} mood={loaded ? mood : null} />
 
 
             <div className={"ProfileMain"}>
     <div className={"AvatarBox"}>
+    <h2>{names[activePart]}</h2>
+    <div className={"AvatarArrows"}>
         <button className={"PixelButton"} onClick={() => change(-1)}>{"<"}</button>
         <p>{avatar[activePart]}</p>
         <button className={"PixelButton"} onClick={() => change(1)}>{">"}</button>
     </div>
+</div>
 
     <div className={"AvatarSettings"}>
         <div className={"AvatarPreview"}>
-            <Avatar avatar={avatar} mood={mood} />
+            {loaded && <Avatar avatar={avatar} mood={mood} />}
         </div>
 
         <div className={"AvatarButtons"}>
-            <button className={"PixelButton"} onClick={() => setActivePart("hairType")}>Hair</button>
-            <button className={"PixelButton"} onClick={() => setActivePart("hairColor")}>Hair colour</button>
-            <button className={"PixelButton"} onClick={() => setActivePart("eyeColor")}>Eyes</button>
-            <button className={"PixelButton"} onClick={() => setActivePart("cloakColor")}>Cloak</button>
-        </div>
+    {Object.keys(parts).map((part) => (
+        <button
+            key={part}
+            className={"PixelButton" + (activePart === part ? " selected" : "")}
+            onClick={() => setActivePart(part)}
+        >
+            {names[part]}
+        </button>
+    ))}
+</div>
         <button className={"PixelButton"} onClick={saveAvatar}>{saved ? "Saved!" : "Save"}</button>
+
     </div>
 </div>
 
