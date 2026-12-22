@@ -5,6 +5,7 @@ process.env.JWT_SECRET = 'test-secret-key';
 
 const mockUser = {
     findOne: jest.fn(),
+    findById: jest.fn(),
     create: jest.fn()
 };
 
@@ -140,4 +141,42 @@ describe('Login tests',() =>{
         expect(response.body.message).toBe('Logged out');
         expect(response.headers['set-cookie']).toBeDefined();
     });
+});
+
+describe('Profile tests',() =>{
+    beforeEach(() => {
+        jest.clearAllMocks();
+    });
+    test('gets user profile successfully',async () =>{
+        const passwordHash = await hashPassword('Password123');
+        mockUser.findOne.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            passwordHash: passwordHash
+        });
+        const loginResponse = await request(app)
+            .post('/api/auth/login')
+            .send({
+                username: 'testuser',
+                password: 'Password123'
+            });
+
+        const cookie = loginResponse.headers['set-cookie'];
+        mockUser.findById.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            badges: [],
+            avatar: null
+        });
+
+        const response = await request(app)
+            .get('/api/profile')
+            .set('Cookie', cookie);
+
+        expect(response.status).toBe(200);
+        expect(response.body.username).toBe('testuser');
+        expect(response.body.badges).toEqual([]);
+        expect(response.body.avatar).toBeNull();
+    });
+
 });
