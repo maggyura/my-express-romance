@@ -1,3 +1,5 @@
+const { hashPassword } = require('../src/security/password');
+
 process.env.DIARY_ENCRYPTION_KEY = 'a'.repeat(64);
 process.env.JWT_SECRET = 'test-secret-key';
 
@@ -66,6 +68,35 @@ describe('Registration tests',() =>{
 
         expect(response.status).toBe(400);
         expect(mockUser.create).not.toHaveBeenCalled();
+    });
+
+});
+
+describe('Login tests',() =>{
+    beforeEach(() => {
+        jest.clearAllMocks();
+    });
+
+    test('logs in a user successfully',async () =>{
+        const passwordHash = await hashPassword('Password123');
+
+        mockUser.findOne.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            passwordHash: passwordHash
+        });
+
+        const response = await request(app)
+            .post('/api/auth/login')
+            .send({
+                username: 'testuser',
+                password: 'Password123'
+            });
+
+        expect(response.status).toBe(200);
+        expect(response.body.username).toBe('testuser');
+        expect(response.body.id).toBe('507f1f77bcf86cd799439011');
+        expect(response.headers['set-cookie']).toBeDefined();
     });
 
 });
