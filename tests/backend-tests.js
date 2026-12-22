@@ -1,0 +1,41 @@
+process.env.DIARY_ENCRYPTION_KEY = 'a'.repeat(64);
+process.env.JWT_SECRET = 'test-secret-key';
+
+const mockUser = {
+    findOne: jest.fn(),
+    create: jest.fn()
+};
+
+jest.mock('../src/models/User', () => mockUser);
+
+const request = require('supertest');
+const app = require('../src/index');
+
+describe('Registration tests',() =>{
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+    });
+
+    test('registers a new user successfully', async () => {
+
+        mockUser.findOne.mockResolvedValue(null);
+
+        mockUser.create.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser'
+        });
+
+        const response = await request(app)
+            .post('/api/auth/register')
+            .send({
+                username: 'testuser',
+                password: 'Password123'
+            });
+
+        expect(response.status).toBe(201);
+        expect(response.body.username).toBe('testuser');
+        expect(mockUser.create).toHaveBeenCalled();
+    });
+
+});
