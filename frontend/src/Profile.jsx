@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 
 import { Avatar } from "./components/Avatar.jsx";
 
+import { Badge } from "./components/Badge.jsx";
+
 const parts = {
     hairType: ["Farhad", "Narmin", "Narmina", "TwilightSparkle", "coolShortHair", "longHair", "short", "bald"],
     hairColor: ["black", "blonde", "brown", "gray", "red"],
@@ -18,10 +20,12 @@ const names = {
     cloakColor: "Cloak",
 };
 
+
 export function Profile() {
     const [mood, setMood] = useState("joy");
 const [saved, setSaved] = useState(false);
 const [loaded, setLoaded] = useState(false);
+const [badges, setBadges] = useState([]);
 
     const [avatar, setAvatar] = useState({
     hairType: "Farhad",
@@ -54,6 +58,8 @@ function change(step) {
         if (entries.length > 0) {
             setMood(entries[0].mood);
         }
+
+        setBadges([...new Set(profile.badges || [])]);
         setLoaded(true);
     }
     loadProfile();
@@ -82,6 +88,11 @@ async function saveAvatar() {
         <p>{avatar[activePart]}</p>
         <button className={"PixelButton"} onClick={() => change(1)}>{">"}</button>
     </div>
+        <h2>Badges</h2>
+<div className={"Badges"}>
+    {badges.map((badge) => <Badge key={badge} badge={badge} />)}
+</div>
+{loaded && badges.length === 0 && <p>Take a test to get a badge!</p>}
 </div>
 
     <div className={"AvatarSettings"}>
@@ -105,6 +116,6 @@ async function saveAvatar() {
     </div>
 </div>
 
-            <div className={"ProfileFooter"}> <Link to={"/"}>Main</Link><Link to={"/diary"}>Diary</Link></div>        </div>
+            <div className={"ProfileFooter"}> <Link to={"/"} className={"PixelButton"}>Main</Link><Link to={"/diary"} className={"PixelButton"}>Diary</Link></div>        </div>
     )
 }

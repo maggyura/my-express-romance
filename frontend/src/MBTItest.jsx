@@ -2,6 +2,7 @@ import { mbtitest } from "./mocks/tests.js";
 import { MBTItypesDescription } from "./mocks/MBTItypesDescription.js";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { NewBadge } from "./components/NewBadge.jsx";
 
 
 export function MBTItest() {
@@ -32,6 +33,7 @@ export function MBTItest() {
 </div>
                         <h1>{ result}</h1>
                         <p>{ MBTItypesDescription[result] }</p>
+                        <NewBadge badge={"MBTI: " + result} />
                         <button className={"PixelButton"} onClick={() => navigate("/")}>Main</button>
                     </div>
                 </div>
