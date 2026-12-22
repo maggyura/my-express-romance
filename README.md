@@ -25,33 +25,33 @@
 
 ## -- About --
 
-**MyChemicalDiary** is a diary of emotions in a pixel-art galaxy. You create an account, write notes about your day in a spiral notebook, and tag each one with a mood: joy, sadness, indifference, anxiety, anger or calm. Diary notes are encrypted before they reach the database, so nobody can read them by opening it. When you want to learn more about yourself, you can take the MBTI and Enneagram personality tests.
+**MyChemicalDiary** is a diary of emotions in a pixel-art galaxy. Write notes about your day, tag each one with a mood, and take the MBTI and Enneagram tests to learn more about yourself. Notes are encrypted before they reach the database, so only you can read them in the app.
 
 **Team:** Narmin Yusibzada · Narmina Sharifova · Farhad Budagov
 
 *Final project for Software Engineering.*
 
 <div align="center">
-<img src="docs/demo.gif" alt="Writing a note, choosing a mood and taking the MBTI test" width="85%">
+<img src="docs/demo.gif" alt="Writing a note, choosing a mood, changing the avatar and taking the MBTI test" width="85%">
 <br>
-<em>Write a note, pick a mood, and find out your MBTI type</em>
+<em>Write a note, dress up your avatar, and find out your MBTI type</em>
 </div>
 
 <a id="features"></a>
 
-##  Features
+## Features
 
 - 📔 **Diary:** write as many notes a day as you like, each with a title and a mood, and edit them later
 - 🌧️ **Living moods:** point at a mood and it comes alive, with rain for sadness, flames for anger and roses for calm
+- 🎨 **Your own avatar:** hand-drawn hair, eyes and cloaks, about 2,000 combinations. Its eyes change with the mood of your latest note
 - 🔎 **Search:** find a note by any word in it, from any page with the search bar
 - 🧠 **Personality tests:** MBTI (20 questions) and Enneagram (18 questions), with a description of your result
-- 🔐 **Encrypted notes:** AES-256-GCM, with a new random IV for every note
-- 👤 **Accounts:** passwords are hashed with scrypt, and the login token lives in an `httpOnly` cookie
-- 🚧 **In progress:** test badges and a custom avatar with hand-drawn parts. The API already stores both
+- 🔐 **Private by design:** encrypted notes and hashed passwords ([how it works](#security))
+- 🏅 **In progress:** profile badges for finished tests. The API already stores them
 
 <a id="video"></a>
 
-##  Video
+## Video
 
 **[Watch the presentation](TODO-VIDEO-URL)**
 
@@ -68,7 +68,7 @@
 
 <a id="pipeline"></a>
 
-##  From commit to production
+## From commit to production
 
 ```mermaid
 flowchart LR
@@ -91,7 +91,7 @@ flowchart LR
 
 <a id="run"></a>
 
-##  Run it locally
+## Run it locally
 
 You need [Node.js 20.19+](https://nodejs.org) and a MongoDB database (a free [Atlas](https://www.mongodb.com/atlas) cluster works).
 
@@ -176,7 +176,7 @@ Open **http://localhost:2000**.
 
 <a id="tests"></a>
 
-##  Tests
+## Tests
 
 The tests use Jest and Supertest. They need the built frontend and `DIARY_ENCRYPTION_KEY` in `.env` (steps 2 and 3a), but no database.
 
@@ -200,7 +200,7 @@ docker run --rm --env-file .env -v "${PWD}:/app" -v /app/node_modules -v /app/fr
 
 <a id="patterns"></a>
 
-##  Design patterns
+## Design patterns
 
 ### Singleton: one database connection
 
@@ -246,9 +246,9 @@ entry.text = crypto.decrypt(entry.text); // reading it back
 
 <a id="security"></a>
 
-##  Security
+## Security
 
-A diary is private, so this is what happens to every note:
+What happens to every note:
 
 ```mermaid
 sequenceDiagram
@@ -274,11 +274,15 @@ This is how that note looks in the database:
 - **Passwords** are never stored. We keep only a scrypt hash with a random salt for each user.
 - **Login token** is a signed JWT that lasts 7 days, in an `httpOnly` cookie that scripts on the page can't read.
 - **Your notes are only yours:** every diary request searches by the user's ID as well as the note's ID.
-- **Login errors** don't reveal whether it was the username or the password that was wrong.
 
 <a id="api"></a>
 
-##  API
+## API
+
+Request and response examples are in [API.md](API.md).
+
+<details>
+<summary>All 11 endpoints</summary>
 
 | Method | Address | What it does | Login |
 |:---:|---|---|:---:|
@@ -294,9 +298,10 @@ This is how that note looks in the database:
 | `POST` | `/api/badges` | Add a badge | 🔒 |
 | `GET` | `/api/health` | Check that the server is alive | |
 
-Request and response examples are in [API.md](API.md).
+</details>
 
-##  Project structure
+<details>
+<summary>Project structure</summary>
 
 ```text
 my-express-romance/
@@ -317,9 +322,11 @@ my-express-romance/
 └── Dockerfile
 ```
 
+</details>
+
 <a id="team"></a>
 
-##  Who did what
+## Who did what
 
 | Member | Role | Contribution |
 |---|---|---|
