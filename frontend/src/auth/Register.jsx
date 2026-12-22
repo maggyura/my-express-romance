@@ -12,7 +12,7 @@ export function Register() {
 
     return (
         <div className={"RegistrationBox"}>
-        <form className={'RegisterForm'} onSubmit ={async e => {
+        <form className={"TestCard"} onSubmit ={async e => {
       e.preventDefault();
       if (password != password_rep) {
           setError('passwords must coincide! Try again');
@@ -20,11 +20,11 @@ export function Register() {
           setPasswordRep("");
           return;
       }
-      console.log(username, password);
       const response = await fetch('/api/auth/register', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username, password})});
       if (response.ok) {
         setError("");
-        navigate("/auth/login")
+        await fetch('/api/auth/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username, password}), credentials: 'include'});
+navigate("/profile")
       }
 
       else {
@@ -55,7 +55,7 @@ export function Register() {
                    required/>
         </div>
              {error && <p>{error}</p>}
-            <input type="submit" value="Sign up" />
+            <input type="submit" value="Sign up" className={"PixelButton"}/>
         </form>
 </div>
     )
