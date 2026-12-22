@@ -3,7 +3,10 @@
     font-family: "Midnight Letters";
     src: url("/fonts/MidnightLetters-Regular.ttf");
 }
-
+@font-face {
+    font-family: "Diary Pixel";
+    src: url("/fonts/DiaryPixel.ttf");
+}
 
 body {
     background-image: url("/images/background.gif");
@@ -365,4 +368,623 @@ body {
 .diaryForm select option {
     background-color: #1a1033;
     color: #f3e8ff;
+}
+
+.TestCard {
+    width: 90%;
+    max-width: 700px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    color: #f3e8ff;
+    background-color: rgba(20, 10, 50, 0.55);
+    backdrop-filter: blur(4px);
+    border: 2px solid rgba(255, 156, 245, 0.4);
+}
+
+.TestCard h1 {
+    margin: 0;
+    font-family: "Midnight Letters", system-ui;
+    font-size: 40px;
+    color: #f3e8ff;
+    text-shadow: 0 0 10px #ff9cf5;
+}
+
+.TestCard p {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.TestOptions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.TestOptions button {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 24px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #f3e8ff;
+    background: linear-gradient(180deg, #5b3aa8, #2a1660);
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px),
+                       calc(100% - 14px) 100%, 0 100%, 0 14px);
+    box-shadow: inset 0 0 0 2px #ff9cf5;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.TestOptions button:hover {
+    background: linear-gradient(180deg, #c050c8, #5b3aa8);
+    box-shadow: inset 0 0 0 2px #ffe3f1, inset 0 0 12px #ff9cf5;
+}
+
+.TestOptions button:active {
+    transform: translateY(2px);
+}
+
+.AvatarSettings {
+    justify-content: center;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.AvatarPreview {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1;
+    border: 3px solid #ff9cf5;
+}
+
+.AvatarButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.HeaderRightPart .Avatar:hover {
+   background: linear-gradient(180deg, #c050c8, #5b3aa8);
+    box-shadow: inset 0 0 0 2px #ffe3f1, inset 0 0 12px #ff9cf5;
+}
+
+.HeaderRightPart .Avatar:active {
+    transform: translateY(2px);
+}
+
+.Overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.NothingFound {
+    position: relative;
+    padding: 40px;
+    text-align: center;
+    color: #f3e8ff;
+    background-color: rgba(20, 10, 50, 0.95);
+    border: 2px solid #ff9cf5;
+}
+
+.CloseButton {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: white;
+    background-color: #d6293e;
+    border: 2px solid #1a1033;
+    cursor: pointer;
+}
+
+.DiaryMenu > div {
+    cursor: pointer;
+}
+
+.Tests {
+    padding: 15px;
+}
+
+.MoodPanel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.MoodButton {
+    padding: 18px 14px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 11px;
+    color: #1a1033;
+    background-color: var(--mood);
+    border: 3px solid #1a1033;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.4s, letter-spacing 0.4s;
+}
+
+.MoodButton.sadness, .MoodButton.anxiety {
+    color: #f3e8ff;
+}
+
+.MoodButton.selected {
+    border-color: white;
+    box-shadow: 0 0 12px var(--mood);
+}
+
+.MoodButton {
+    flex: 1;
+    padding: 18px 14px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 11px;
+    color: #f3e8ff;
+    background-color: #2a1660;
+    border: 2px solid #5b3aa8;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.8s, letter-spacing 0.8s;
+}
+
+.MoodButton:hover {
+    transform: scale(1.08);
+}
+
+.MoodButton.anxiety:hover {
+    background-color: #7b2fa8;
+    letter-spacing: 2px;
+}
+
+.MoodButton.anxiety:hover::after {
+    content: "...";
+    position: absolute;
+    letter-spacing: -4px;
+    animation: anxietyDots 2.6s infinite;
+}
+
+@keyframes anxietyDots {
+    0%   { clip-path: inset(0 100% 0 0); }
+    45%  { clip-path: inset(0 0 0 0); }
+    55%  { clip-path: inset(0 0 0 0); }
+    100% { clip-path: inset(0 100% 0 0); }
+}
+
+.MoodButton.anger:hover {
+    background-color: #3d0a2e;
+    border-color: #ff9cf5;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 2px 0 #4a0a35, -2px 0 #4a0a35, 0 2px #4a0a35, 0 -2px #4a0a35;
+    isolation: isolate;
+}
+
+.MoodButton.anger:hover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60px;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/images/anger-flames.gif") 0 100% repeat-x;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 5px #ff5fa2);
+    transform-origin: bottom;
+    animation: angerIgnite 0.5s ease-out;
+}
+
+@keyframes angerIgnite {
+    from { transform: scaleY(0); }
+    to   { transform: scaleY(1); }
+}
+
+
+.MoodButton.joy:hover {
+    background-color: #ffe27a;
+    border-color: #ff5fa2;
+    letter-spacing: 2px;
+}
+
+.MoodButton.joy:hover::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 108px);
+    bottom: 100%;
+    width: 216px;
+    height: 53px;
+    pointer-events: none;
+    background: url("/images/joy-rainbow.png") 0 -1px no-repeat;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 6px #ff9cf5);
+    animation: joyRainbow 1.4s steps(12) infinite;
+}
+
+@keyframes joyRainbow {
+    to { background-position: 0 -649px; }
+}
+
+/* ===== sadness ===== */
+.MoodButton.sadness:hover {
+    background-color: #2a4fb8;
+    border-color: #8ec5ff;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 #1a1033;
+    isolation: isolate;
+}
+
+.MoodButton.sadness:hover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/images/sadness-rain.png"), url("/images/sadness-rain.png");
+    background-size: 96px 96px, 48px 48px;
+    image-rendering: pixelated;
+    animation: sadnessRain 1.8s linear infinite;
+}
+
+.MoodButton.sadness:hover::after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    top: -22px;
+    height: 30px;
+    pointer-events: none;
+    background: url("/images/sadness-clouds.png") 0 0 repeat-x;
+    image-rendering: pixelated;
+    animation: sadnessClouds 9s linear infinite;
+}
+
+@keyframes sadnessRain {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: -96px 288px, -48px 144px; }
+}
+
+@keyframes sadnessClouds {
+    to { background-position: -140px 0; }
+}
+
+/* ===== indifference ===== */
+.MoodButton.indifference:hover {
+    background-color: #8397b3;
+    border-color: #eef6ff;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 #1a1033;
+    isolation: isolate;
+}
+
+.MoodButton.indifference:hover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/images/indifference-snow.png"), url("/images/indifference-snow.png");
+    background-size: 120px 96px, 60px 48px;
+    image-rendering: pixelated;
+    animation: indifferenceSnow 5s linear infinite;
+}
+
+@keyframes indifferenceSnow {
+    0%   { background-position: 0 0, 0 0; }
+    25%  { background-position: 6px 24px, 0 12px; }
+    50%  { background-position: 0 48px, 0 24px; }
+    75%  { background-position: -6px 72px, 0 36px; }
+    100% { background-position: 0 96px, 0 48px; }
+
+
+}
+
+.MoodButton.anxiety:hover {
+    background-color: #4a2f73;
+    border-color: #b9a2dc;
+    color: #f3e8ff;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 #1a1033;
+    box-shadow: inset 0 0 18px #1a1033;
+    isolation: isolate;
+}
+
+.MoodButton.anxiety:hover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/images/anxiety-dust.png"), url("/images/anxiety-dust.png");
+    background-size: 160px 96px, 80px 48px;
+    image-rendering: pixelated;
+    animation: anxietyDust 9s linear infinite, anxietyFade 3s ease-in-out infinite;
+}
+
+@keyframes anxietyDust {
+    0%   { background-position: 0 0, 0 0; }
+    25%  { background-position: 50px -14px, 14px -18px; }
+    50%  { background-position: 80px -48px, 40px -24px; }
+    75%  { background-position: 130px -62px, 54px -42px; }
+    100% { background-position: 160px -96px, 80px -48px; }
+}
+
+
+@keyframes anxietyFade {
+    0%, 100% { opacity: 0.55; }
+    50%      { opacity: 1; }
+}
+
+.MoodButton {
+    position: relative;
+    padding: 18px 14px;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 11px;
+    color: #1a1033;
+    background-color: var(--mood);
+    border: 3px solid #1a1033;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.8s, letter-spacing 0.8s;
+}
+
+.MoodButton.sadness, .MoodButton.anxiety {
+    color: #f3e8ff;
+}
+
+.MoodButton:hover {
+    transform: scale(1.08);
+}
+
+.MoodButton.calm:hover {
+    background-color: #1d5560;
+    border-color: #8fd0c8;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 2px 0 #0c3e42, -2px 0 #0c3e42, 0 2px #0c3e42, 0 -2px #0c3e42;
+    isolation: isolate;
+}
+
+.MoodButton.calm:hover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60px;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/images/calm-roses-soft.gif") 0 100% repeat-x;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 3px #4a9a98);
+    animation: calmAppear 0.8s ease-out;
+}
+
+@keyframes calmAppear {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.HeaderRightPart button {
+    position: relative;
+    isolation: isolate;
+}
+
+.HeaderRightPart button:hover {
+    background-color: #5b1a5e;
+    border-color: #ff9cf5;
+    text-shadow: 2px 0 #3a0f3f, -2px 0 #3a0f3f, 0 2px #3a0f3f, 0 -2px #3a0f3f;
+}
+
+.HeaderRightPart button:hover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/images/logout-stars.gif") center repeat;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 3px #ff9cf5);
+}
+
+html, body {
+    cursor: url("/images/cursor-normal.png?v=2") 1 1, auto;
+}
+
+a, button, select, .Avatar, .DiaryMenu > div {
+    cursor: url("/images/cursor-pointer.png?v=2") 7 1, pointer !important;
+}
+
+input, textarea {
+    cursor: url("/images/cursor-text.png?v=2") 2 14, text !important;
+}
+
+.notebook {
+    font-family: "Diary Pixel", cursive;
+    font-size: 36px;
+    line-height: 44px;
+    color: #2a1660;
+    height: 440px;
+    padding: 12px 20px 12px 78px;
+    border: 3px solid #1a1033;
+    background-color: #f3e8ff;
+    background-image:
+        linear-gradient(90deg, transparent 62px, #ff9cc8 62px 64px, transparent 64px),
+        linear-gradient(transparent 42px, #c9b2ea 42px);
+    background-size: 100% 100%, 100% 44px;
+    background-position: 0 0, 0 6px;
+    background-repeat: no-repeat, repeat-y;
+    background-attachment: scroll, local;
+    image-rendering: pixelated;
+    box-shadow:
+        5px 5px 0 #cdb5ea, 5px 5px 0 2px #1a1033,
+        11px 11px 0 #a98bd0, 11px 11px 0 2px #1a1033;
+    margin-bottom: 12px;
+}
+
+.DiaryMenu {
+    font-family: "Diary Pixel", cursive;
+    font-size: 27px;
+}
+
+.DiaryMenu > div {
+    margin-bottom: 12px;
+    padding: 4px 6px;
+    color: #3a1e30;
+    overflow-wrap: anywhere;
+    border: 16px solid transparent;
+    border-image: url("/images/parchment.png") 24 fill / 24px round;
+    image-rendering: pixelated;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.DiaryMenu > div:hover {
+    transform: translateY(-3px) rotate(-1deg);
+    filter: drop-shadow(0 0 6px #ff9cf5);
+}
+
+.notebook {
+    font-family: "Diary Pixel", cursive;
+    font-size: 36px;
+    line-height: 44px;
+    color: #2a1660;
+    height: 440px;
+    padding: 12px 20px 12px 78px;
+    border: 3px solid #1a1033;
+    background-color: #f3e8ff;
+    background-image:
+        url("/images/notebook-rings.png"),
+        linear-gradient(90deg, transparent 62px, #ff9cc8 62px 64px, transparent 64px),
+        linear-gradient(transparent 42px, #c9b2ea 42px);
+    background-size: 52px 44px, 100% 100%, 100% 44px;
+    background-position: 0 0, 0 0, 0 6px;
+    background-repeat: repeat-y, no-repeat, repeat-y;
+    background-attachment: scroll, scroll, local;
+    image-rendering: pixelated;
+    box-shadow:
+        5px 5px 0 #cdb5ea, 5px 5px 0 2px #1a1033,
+        11px 11px 0 #a98bd0, 11px 11px 0 2px #1a1033;
+    margin-bottom: 12px;
+}
+
+.notebook:focus {
+    outline: none;
+    border-color: #ff9cf5;
+}
+
+.diaryForm {
+    padding: 4px;
+    justify-content: center;
+    gap: 24px;
+    filter: drop-shadow(3px 0 0 #ff9cf5) drop-shadow(-3px 0 0 #ff9cf5)
+            drop-shadow(0 3px 0 #ff9cf5) drop-shadow(0 -3px 0 #ff9cf5);
+}
+
+.diaryForm button {
+    clip-path: polygon(
+        0 16px, 4px 16px, 4px 12px, 8px 12px, 8px 8px, 12px 8px, 12px 4px, 16px 4px, 16px 0,
+        100% 0, 100% calc(100% - 16px),
+        calc(100% - 4px) calc(100% - 16px), calc(100% - 4px) calc(100% - 12px),
+        calc(100% - 8px) calc(100% - 12px), calc(100% - 8px) calc(100% - 8px),
+        calc(100% - 12px) calc(100% - 8px), calc(100% - 12px) calc(100% - 4px),
+        calc(100% - 16px) calc(100% - 4px), calc(100% - 16px) 100%,
+        0 100%);
+    color: #ffe3f1;
+    background: #8b3a9c;
+    text-shadow: 2px 2px 0 #3a0f3f;
+    box-shadow: inset 0 4px 0 #d58be0, inset 0 -6px 0 #5b1a5e;
+    transition: none;
+}
+
+.diaryForm button:hover {
+    background: #a94bbb url("/images/logout-stars.gif") center repeat;
+    image-rendering: pixelated;
+    box-shadow: inset 0 4px 0 #ffc4f7, inset 0 -6px 0 #6d2480;
+}
+
+.diaryForm button:active {
+    transform: translateY(4px);
+    box-shadow: inset 0 6px 0 #5b1a5e;
+}
+
+
+::-webkit-scrollbar {
+    width: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1033;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8b3a9c;
+    border: 3px solid #1a1033;
+    box-shadow: inset 3px 3px 0 #d58be0, inset -3px -3px 0 #5b1a5e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a94bbb;
+}
+
+.DiaryMenu, .DiaryAvatar {
+    border: 12px solid transparent;
+    border-image: url("/images/panel-frame.png") 24 / 24px stretch;
+    background-clip: padding-box;
+    image-rendering: pixelated;
+}
+
+.DiaryNote .form {
+    position: relative;
+    padding-left: 18px;
+}
+
+.DiaryNote .form::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: -4px;
+    top: 0;
+    width: 64px;
+    height: 440px;
+    background: url("/images/notebook-spiral.png") 0 0 / 64px 44px repeat-y;
+    image-rendering: pixelated;
+    filter: drop-shadow(2px 3px 0 rgba(26, 16, 51, 0.3));
+    pointer-events: none;
+}
+
+.noteTitle {
+    box-sizing: border-box;
+    width: 100%;
+    height: 56px;
+    padding: 0 20px;
+    font-family: "Diary Pixel", cursive;
+    font-size: 36px;
+    color: #2a1660;
+    background: #f3e8ff;
+    border: 3px solid #1a1033;
+    box-shadow: 5px 5px 0 #a98bd0, 5px 5px 0 2px #1a1033;
+}
+
+.noteTitle:focus {
+    outline: none;
+    border-color: #ff9cf5;
+}
+
+.DiaryNote .form::before {
+    top: 71px;
 }
