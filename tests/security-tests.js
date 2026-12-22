@@ -35,4 +35,18 @@ describe('Security behavior tests',() => {
         expect(firstEncryption).not.toBe(secondEncryption);
     });
 
+    //4.modified encrypted data can not be decrypted
+    test('modified encrypted data cannot be decrypted', () => {
+        const encryptedText = encrypt('Private information');
+        const parts = encryptedText.split(':');
+
+        //change one character in the encrypted content
+        const firstChar = parts[2][0];
+        parts[2] = (firstChar === 'a' ? 'b' : 'a') + parts[2].slice(1);
+
+        const modifiedText = parts.join(':');
+
+        expect(() => decrypt(modifiedText)).toThrow();
+    });
+
 });
