@@ -304,4 +304,39 @@ describe('Diary tests',() =>{
         expect(DiaryEntry.find).toHaveBeenCalledWith({userId: '507f1f77bcf86cd799439011'});
     });
 
+
+    test('updates a diary entry successfully',async () =>{
+        mockUser.findOne.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            passwordHash: await hashPassword('Password123')
+        });
+        const loginResponse = await request(app)
+            .post('/api/auth/login')
+            .send({
+                username: 'testuser',
+                password: 'Password123'
+            });
+        const cookie = loginResponse.headers['set-cookie'];
+        const entry = {
+            _id: '607f1f77bcf86cd799439011',
+            userId: '507f1f77bcf86cd799439011',
+            date: '2026-12-22',
+            mood: 'joy',
+            text: require('../src/crypto/crypto').encrypt('Old text'),
+            save: jest.fn().mockResolvedValue(true)
+        };
+        DiaryEntry.findOne.mockResolvedValue(entry);
+        const response = await request(app)
+            .put('/api/diary/607f1f77bcf86cd799439011')
+            .set('Cookie', cookie)
+            .send({
+                mood: 'calm',
+                text: 'Updated diary text'
+            });
+        expect(response.status).toBe(200);
+        expect(response.body.mood).toBe('calm');
+        expect(response.body.text).toBe('Updated diary text');
+        expect(entry.save).toHaveBeenCalled();
+    });
 });
