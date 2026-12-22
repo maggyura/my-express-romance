@@ -179,4 +179,43 @@ describe('Profile tests',() =>{
         expect(response.body.avatar).toBeNull();
     });
 
+    test('updates user avatar successfully',async () =>{
+        mockUser.findOne.mockResolvedValue({
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            passwordHash: await hashPassword('Password123')
+        });
+
+        const loginResponse = await request(app)
+            .post('/api/auth/login')
+            .send({
+                username: 'testuser',
+                password: 'Password123'
+            });
+
+        const cookie = loginResponse.headers['set-cookie'];
+
+        const updatedUser = {
+            _id: '507f1f77bcf86cd799439011',
+            username: 'testuser',
+            avatar: null,
+            save: jest.fn().mockResolvedValue(true)
+        };
+
+        mockUser.findById.mockResolvedValue(updatedUser);
+
+        const avatar = {
+            url: 'test-avatar.png'
+        };
+
+        const response = await request(app)
+            .put('/api/profile/avatar')
+            .set('Cookie', cookie)
+            .send({ avatar });
+
+        expect(response.status).toBe(200);
+        expect(response.body.avatar).toEqual(avatar);
+        expect(updatedUser.save).toHaveBeenCalled();
+    });
+
 });
