@@ -37,7 +37,7 @@ app.get('/api/health', function(req, res){
 
 //show the app version in every response
 app.use(function(req, res, next){
-    res.setHeader('X-App-Version', process.env.APP_VERSION.slice(0, 7));
+    res.setHeader('X-App-Version', (process.env.APP_VERSION || 'dev').slice(0, 7));
     next();
 });
 //3. to be able to read JSON
